@@ -7,7 +7,7 @@
     "home_paragraphs": [
       "I am an Assistant Professor at the Gies College of Business at the University of Illinois. Previously, I was an An Wang Postdoctoral Fellow at Harvard University. I hold a PhD in Political Science and an MA in Statistics from the University of Michigan.",
       "Illinois students have repeatedly placed me on the List of Teachers Ranked as Excellent, and my research has won several awards at leading academic conferences. My latest book, Patriotism Inc: Nationalist Entrepreneurs of America and the Self-Defeating Loop of Globalization, is forthcoming from Cambridge University Press in 2027. Details are on the Research and Teaching page.",
-      "In my work, I build, constantly rebuild, and sometimes sell systems that make my AI workflows more reliable (e.g., hooks that impose deterministic checks on stubborn model mistakes), replicable (e.g., skills and logs that turn past work into reusable context), scalable (e.g., independent agents for planning, execution, and verification, with loops that improve results), and economical (e.g., long-running tasks split between proprietary frontier models and open-weight models). The AI Systems page describes what I built and why."
+      "In my work, I build, and constantly rebuild, systems that make my AI workflows more reliable (e.g., kill hallucinations), scalable (e.g., reusable and self-improving workflows), and economical (esp. for long-running tasks). Some of my systems are useful beyond my own projects, and I list those for sale. The AI Systems page describes what I built and why."
     ],
     "photo": "img/gies/yilang-feng_gies.jpg",
     "photo_src": "Faculty photo from the Gies College of Business profile (https://giesbusiness.illinois.edu/profile/yilang-feng)."
@@ -49,26 +49,131 @@
       }
     ],
     "page_intro": {
-      "text": "Some of the AI systems (not listed below) I built for quantitative social sciences research are for sale on Agensi.",
+      "text": "Some of the AI systems (not listed below) I built for quantitative social sciences research (broadly speaking) are for sale on Agensi.",
       "links": [
         "https://www.agensi.io/users/quantsocialsciences"
       ]
     },
     "page_sections": [
       {
+        "section": "Selected Workflows",
+        "title": "Workflow for super long-running tasks",
+        "name": "long-running",
+        "lead": "I built it for processing a large collection of long-form video, a job that hits two limits. An agent's context window runs out long before the job does, and my subscriptions' usage limits are often reached along the way.",
+        "body": "The page shows this as a diagram. Me (human): I set the caps, approve any raise and get progress reports. Coordinator (agent): assigns work, rules on questions and restarts workers, and never does the work. Worker agents relay, against the context window limit: each worker stops near its limit and leaves a handoff file, and a fresh worker rechecks it and continues. Inside each worker, open-weight models on my workstation make transcripts (Whisper), read on-screen text (Qwen3-VL 30B) and write first drafts (Qwen3-Coder 30B); scripts check the drafts at no token cost; frontier models view frames at full resolution, code segments and events with quotes and frames, and rule on what the scripts flag. Drafts count only after that. Verification loop, against errors and endless rework: scripts run first; in a blind audit, a fresh frontier model recodes a random 20% of segments, and errors go to one fix round, after which the scripts run again; in one independent check, another fresh model, which never sees the coder's reasoning or drafts, describes each cited image before it reads the notes. Any blocking error (a false claim, a broken source, an undone fix; one is enough) gets one repair that withdraws or narrows the claim, then the scripts again, with no second review. Leftovers are recorded as stated limits. Rules against endless loops: one fix round, one check, one repair; no review of a review (after six days of reviews with nothing accepted); 60 images per helper with a note saved after each, and never reopen a noted image (after a helper looped on images with nothing written). Caps, against usage limits and endless loops (your mileage may vary quite a bit from mine): 25 million tokens per session and 8 million per helper, weighted by price. At the subscription line I set, workers hand off and stop until I say go."
+      },
+      {
+        "section": "Selected Workflows",
+        "title": "Workflow for getting reliable answers from AI in technical areas you don't know well",
+        "name": "expert-library",
+        "lead": "I built it to prevent hallucination, as AI answers are typically based on its training data. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!",
+        "body": "Training here means giving the agent a library and rules for reading it. Each book is one Markdown file. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with a line, chapter or page anchor. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so, and each index carries the line \"Routing failure is a valid answer; fabrication is not.\" Note 1: Your agent is only as good as the \"education\" it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human. Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.",
+        "libraries": [
+          {
+            "library": "Personal Finance, Investment, and Career Development Library",
+            "books": [
+              "Just Keep Buying",
+              "The Simple Path to Wealth",
+              "The Seven Stages of Money Maturity",
+              "Early Retirement Extreme",
+              "Unconventional Success",
+              "Poor Charlie's Almanack",
+              "The 5 Types of Wealth",
+              "The Almanack of Naval Ravikant",
+              "Million Dollar Weekend",
+              "The Millionaire Fastlane",
+              "The Minimalist Entrepreneur",
+              "The Courage to Be Disliked",
+              "Mindsight",
+              "Mindset",
+              "Range",
+              "Deep Work",
+              "Thinking in Bets",
+              "Clear Thinking",
+              "The Pathless Path",
+              "Continuous Discovery Habits",
+              "Delivering Happiness",
+              "Creativity, Inc.",
+              "Sprint",
+              "Shoe Dog",
+              "The Ride of a Lifetime",
+              "Elon Musk"
+            ],
+            "other_sources": [
+              "Video course on US stocks and options (196 transcribed videos)"
+            ]
+          },
+          {
+            "library": "Business Negotiation and Conflict Resolution Library",
+            "books": [
+              "Getting to Yes",
+              "Never Split the Difference",
+              "Influence: The Psychology of Persuasion",
+              "In Sheep's Clothing",
+              "The Gaslight Effect",
+              "On Gaslighting",
+              "The Assertiveness Workbook",
+              "Boundaries",
+              "The Bully at Work",
+              "Crucial Conversations"
+            ]
+          },
+          {
+            "library": "Health and Athletic Training Library",
+            "books": [
+              "Burn",
+              "Why We Get Fat",
+              "A Guide to Flexible Dieting",
+              "The Rapid Fat Loss Handbook",
+              "The Renaissance Diet 2.0",
+              "Sports Nutrition: From Lab to Kitchen",
+              "The Muscle and Strength Pyramid: Nutrition",
+              "The Hungry Brain",
+              "Science and Development of Muscle Hypertrophy",
+              "Scientific Principles of Hypertrophy Training",
+              "The Muscle and Strength Pyramid: Training",
+              "Outlive",
+              "Good Energy",
+              "Why We Sleep",
+              "Unplugged",
+              "Breath",
+              "Training for the New Alpinism",
+              "Ultimate MMA Conditioning"
+            ],
+            "other_sources": [
+              "USDA FoodData Central (nutrition database, 13,588 foods) https://fdc.nal.usda.gov/",
+              "2011 Compendium of Physical Activities (energy costs of 821 activities) https://pacompendium.com/"
+            ]
+          },
+          {
+            "library": "Wilderness Survival Skills with Primitive Tools Library",
+            "books": [
+              "Thrive: Long-Term Wilderness Survival Guide",
+              "SAS Survival Handbook",
+              "The Survival Handbook: Essential Skills for Outdoor Adventure",
+              "Be Expert with Map and Compass"
+            ],
+            "other_sources": [
+              "16 Reddit communities on specific topics (e.g., Bushcraft and Hide Tanning)",
+              "Five YouTube channels (e.g., Clay Hayes and Woniya- Timeless Ways)"
+            ]
+          }
+        ]
+      },
+      {
         "section": "Selected Skills",
         "title": "Loop improve",
         "name": "loop-improve",
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/skills/loop-improve",
-        "body": "Open-ended problems have no single correct answer, and an agent's output varies from run to run. One answer can still be better than another, so I trust no single model. Several agents work on the problem independently, then challenge each other's findings in debate rounds, with cheaper models gathering and checking and a stronger model judging. Besides writing, I use it for exploratory data analysis and for choices of taste between two sensible answers.",
-        "lead": "I built it for problems complex enough to repay several debate rounds and open-ended enough that agents' answers differ widely, not for everything."
+        "body": "The page shows one round as a loop. I approve the task and plan. Independent reviewers (cheaper models) read it, some seeing everything and others only the draft, and a judge (a stronger model) drafts from verified claims only. When I opt in, five cheaper models debate for two turns, each bringing a new finding or passing. Checkers (cheaper models) try to refute each claim, a stronger model arbitrates a split, and what holds goes into a claims ledger the judge draws on. A reader that sees only the draft and its audience says what to skip and what is missing, then I read and comment. Comments on substance start the next round. The loop stops when I comment only on wording, a round adds no surviving major finding, or the arbitrator or I call it. I use it to revise academic writing, to explore data, and to make choices of taste among several sensible solutions. Note: This skill burns tokens fast. Reserve it for tasks that are both open-ended and complex, and watch the model tiers and the stopping rules of the debate-improve loop.",
+        "lead": "I built it for problems complex enough to repay several debate rounds and open-ended enough that agents' answers differ widely."
       },
       {
         "section": "Selected Skills",
         "title": "Orchestrate workers",
         "name": "orchestrate-workers",
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/skills/orchestrate-workers",
-        "body": "A coordinating session plans the job and audits the results, and each worker runs in its own Claude Code or Codex window. Subagents started inside one session hand back a summary, but here I can follow the whole job through the coordinator and open any worker's full transcript when the stakes are high. Each worker reads one self-contained instruction file and writes one output file, so every step is saved on disk and can be traced and rerun.",
+        "body": "The page shows two levels of control. I see the whole job's progress at the coordinator session, which plans the job, audits every output and tracks each worker in the index. I also step in to any worker directly and read its full transcript, since each worker runs in its own Claude Code or Codex window. Each worker reads one instruction file and writes one output file. The job runs in stages, such as data gathering, cleaning and analysis, with my review between stages. Every handoff is a file on disk, so each step can be traced and rerun. I step in to any worker directly and read its full transcript, across Claude Code and Codex in one job. This is not feasible with the default agent teams in either one.",
         "lead": "I built it for large jobs with connected stages, such as data gathering, cleaning and analysis, where each stage needs its own context and I review its output before the next begins."
       },
       {
@@ -76,7 +181,7 @@
         "title": "Verify claims",
         "name": "verify-claims",
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/skills/verify-claims",
-        "body": "One agent put a person on a report's byline who was not an author; another wrote that a count was \"verified from the CSV\" when it came from a README and was 166 too high. Whether a claim names a source is a yes-or-no test that a hook runs deterministically. Reliability also depends on whether the source says it. Here read-only subagents try to refute each claim and quote the line that decides it; repairs are proposed, never applied.",
+        "body": "The page shows two gates for a claim in a report. At gate 1 a hook checks deterministically whether the claim names a source, and blocks it if not. At gate 2 read-only subagents, given the claim and never the report's conclusion, try to refute it and quote the line that decides it. The verdict is verified, unsupported, contradicted or unverifiable, and every verdict goes into a claims ledger. A claim that is not verified gets a proposed repair (cut, hedge or relabel), and I decide. One agent put a person on a report's byline who was not an author; another wrote that a count was \"verified from the CSV\" when it came from a README and was 166 too high.",
         "lead": "I built it for descriptive reports that draw on many sources, such as literature reviews and working documents for coauthors, where one agent cannot keep every article and book in view and each claim must be checked against its source."
       },
       {

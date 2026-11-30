@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Systems | Yilang Feng</title>
-<meta name="description" content="Skills and hooks from Yilang Feng's agent harness for his AI coding agents, what each skill is built for and what each hook is built to prevent, with links to each in the public repository.">
+<meta name="description" content="Skills and hooks from Yilang Feng's agent harness for his AI coding agents, what each skill is built for and what each hook is built to prevent, with links to each in the public repository. Also two workflows, one for super long-running tasks and one for answering technical questions only from a library of books.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,34 +43,458 @@
     </ul>
   </nav>
 
-  <p id="for-sale">Some of the AI systems (not listed below) I built for quantitative social sciences research are for sale on <a href="https://www.agensi.io/users/quantsocialsciences">Agensi</a>.</p>
+  <p id="for-sale">Some of the AI systems (not listed below) I built for quantitative social sciences research (broadly speaking) are for sale on <a href="https://www.agensi.io/users/quantsocialsciences">Agensi</a>.</p>
 
-  <section class="part" id="skills" aria-labelledby="h-skills">
-    <h2 class="rule" id="h-skills">Selected Skills</h2>
+  <section class="group" id="workflows" aria-labelledby="h-workflows">
+    <h2 class="group-title" id="h-workflows">Selected Workflows</h2>
+    <ul class="uses three">
+      <li id="long-running">
+        <h3>Workflow for super long-running tasks</h3>
+        <p class="lead">I built it for processing a large collection of long-form video, a job that hits two limits. An agent's context window runs out long before the job does, and my subscriptions' usage limits are often reached along the way.</p>
+        <div class="flow" role="group" aria-label="Diagram: I oversee a coordinator, which runs a relay of workers; finished work passes through a verification loop, all inside usage caps.">
+          <div class="bx me">
+            <p class="n">Me (human)</p>
+            <p>Sets caps, approves any raise</p>
+          </div>
+          <div class="updown">
+            <p>progress reports</p>
+            <div class="ar v both" aria-hidden="true"></div>
+            <p>rulings</p>
+          </div>
+          <div class="bx coord">
+            <p class="n">Coordinator (agent)</p>
+            <p>Assigns, rules on questions, restarts workers</p>
+            <p class="never">Never does the work.</p>
+          </div>
+          <div class="ar v drop" aria-hidden="true"></div>
+          <div class="guard">
+            <div class="stage">
+              <p class="t">Worker agents relay, against the context window limit</p>
+              <div class="relay">
+                <div class="bx worker">
+                  <p class="n">Worker 1</p>
+                  <p>Stops near its limit</p>
+                  <p class="c">context</p>
+                  <div class="meter full" aria-hidden="true"></div>
+                </div>
+                <div class="ar" aria-hidden="true"></div>
+                <div class="doc"><p>Handoff file</p></div>
+                <div class="ar" aria-hidden="true"></div>
+                <div class="bx worker">
+                  <p class="n">Worker 2</p>
+                  <p>Rechecks, continues</p>
+                  <p class="c">context</p>
+                  <div class="meter full" aria-hidden="true"></div>
+                </div>
+                <div class="ar" aria-hidden="true"></div>
+                <div class="doc"><p>Handoff file</p></div>
+                <div class="ar" aria-hidden="true"></div>
+                <div class="bx worker">
+                  <p class="n">Worker 3</p>
+                  <p>Rechecks, continues</p>
+                  <p class="c">context</p>
+                  <div class="meter some" aria-hidden="true"></div>
+                </div>
+                <div class="goeson" aria-hidden="true"></div>
+              </div>
+              <div class="zoom" aria-hidden="true"></div>
+              <div class="inside">
+                <p class="t">Inside each worker</p>
+                <div class="tiers">
+                  <div class="bx ow">
+                    <p class="n">Open-weight models</p>
+                    <p>On my workstation</p>
+                    <p>Whisper: transcripts</p>
+                    <p>Qwen3-VL 30B: on-screen text</p>
+                    <p>Qwen3-Coder 30B: first drafts</p>
+                  </div>
+                  <div class="ar" aria-hidden="true"></div>
+                  <div class="bx scr">
+                    <p class="n">Scripts</p>
+                    <p>Check drafts, no token cost</p>
+                  </div>
+                  <div class="ar" aria-hidden="true"></div>
+                  <div class="bx fr">
+                    <p class="n">Frontier models</p>
+                    <p>View frames at full resolution</p>
+                    <p>Code segments and events, with quotes and frames</p>
+                    <p>Rule on what scripts flag</p>
+                    <p>Drafts count only here</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="feed">
+              <div class="k kd" aria-hidden="true"></div>
+              <p>finished work</p>
+            </div>
+            <div class="stage vf">
+              <p class="t">Verification loop, against errors and endless rework</p>
+              <div class="vgrid">
+                <div class="bx g1">
+                  <p class="n">Scripts</p>
+                  <p>Run first, rerun after rework</p>
+                </div>
+                <div class="k a1" aria-hidden="true"></div>
+                <div class="bx g2">
+                  <p class="n">Blind audit</p>
+                  <p>Fresh frontier model recodes a random 20%</p>
+                </div>
+                <div class="k d2"><p>errors</p></div>
+                <div class="bx rw w2">
+                  <p class="n">Fix round</p>
+                  <p>Corrects errors</p>
+                </div>
+                <div class="ret"><p>once only</p></div>
+                <div class="k u1" aria-hidden="true"></div>
+                <div class="k a2" aria-hidden="true"></div>
+                <div class="bx g3">
+                  <p class="n">Independent check</p>
+                  <p>Another fresh model describes each image, then reads the notes</p>
+                </div>
+                <div class="bx blind w3">
+                  <p>Never sees the coder's reasoning or drafts</p>
+                </div>
+                <div class="k a3" aria-hidden="true"></div>
+                <div class="bx g4">
+                  <p class="n">Any blocking error?</p>
+                  <p>False claim, broken source, undone fix</p>
+                  <p class="one">One is enough</p>
+                </div>
+                <div class="k d4"><p>yes</p></div>
+                <div class="bx rw w4">
+                  <p class="n">Repair</p>
+                  <p class="one">once only</p>
+                  <p>Withdraw or narrow</p>
+                </div>
+                <div class="k a5" aria-hidden="true"></div>
+                <div class="bx w5">
+                  <p class="n">Scripts again</p>
+                  <p>No second review</p>
+                </div>
+                <div class="k u5" aria-hidden="true"></div>
+                <div class="k a4"><p>no</p></div>
+                <div class="bx g5">
+                  <p class="n">Accepted</p>
+                  <p>Leftovers recorded as stated limits</p>
+                </div>
+              </div>
+              <div class="rules">
+                <p class="t">Rules against endless loops</p>
+                <div class="rgrid">
+                  <div class="rule-set">
+                    <p class="why">After six days of reviews, nothing accepted</p>
+                    <p>One fix round, one check, one repair</p>
+                    <p>No review of a review</p>
+                  </div>
+                  <div class="rule-set">
+                    <p class="why">After a helper looped on images, nothing written</p>
+                    <p>60 images per helper, notes saved</p>
+                    <p>Never reopen a noted image</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="caps">
+              <p class="t">Caps, against usage limits and endless loops <span class="soft">(your mileage may vary quite a bit from mine)</span></p>
+              <div class="three-caps">
+                <div class="onecap"><p class="amt">25 million</p><p>tokens per session</p></div>
+                <div class="onecap"><p class="amt">8 million</p><p>tokens per helper</p></div>
+                <div class="onecap"><p class="amt">My subscription line</p><p>Hand off, stop until I say go</p></div>
+              </div>
+              <p class="enf">Tokens weighted by price.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li id="expert-library">
+        <h3>Workflow for getting reliable answers from AI in technical areas you don't know well</h3>
+        <p class="lead">I built it to prevent hallucination, as AI answers are typically based on its training data. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!</p>
+        <p>Training here means giving the agent a library and rules for reading it. Each book is one Markdown file. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with a line, chapter or page anchor. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so, and each index carries the line &quot;Routing failure is a valid answer; fabrication is not.&quot;</p>
+        <p>Note 1: Your agent is only as good as the &quot;education&quot; it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human.</p>
+        <p>Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.</p>
+        <details class="lib">
+          <summary>Personal Finance, Investment, and Career Development Library (26 books, 1 video course)</summary>
+          <ul class="titles">
+            <li><a href="https://www.amazon.com/dp/0857199250">Just Keep Buying</a></li>
+            <li><a href="https://www.amazon.com/dp/1533667926">The Simple Path to Wealth</a></li>
+            <li><a href="https://www.amazon.com/dp/0440508339">The Seven Stages of Money Maturity</a></li>
+            <li><a href="https://www.amazon.com/dp/145360121X">Early Retirement Extreme</a></li>
+            <li><a href="https://www.amazon.com/dp/0743228383">Unconventional Success</a></li>
+            <li><a href="https://www.amazon.com/dp/1953953239">Poor Charlie's Almanack</a></li>
+            <li><a href="https://www.amazon.com/dp/059372318X">The 5 Types of Wealth</a></li>
+            <li><a href="https://www.amazon.com/dp/1544514212">The Almanack of Naval Ravikant</a></li>
+            <li><a href="https://www.amazon.com/dp/059353977X">Million Dollar Weekend</a></li>
+            <li><a href="https://www.amazon.com/dp/0984358102">The Millionaire Fastlane</a></li>
+            <li><a href="https://www.amazon.com/dp/034943140X">The Minimalist Entrepreneur</a></li>
+            <li><a href="https://www.amazon.com/dp/1501197274">The Courage to Be Disliked</a></li>
+            <li><a href="https://www.amazon.com/dp/0553804707">Mindsight</a></li>
+            <li><a href="https://www.amazon.com/dp/147213995X">Mindset</a></li>
+            <li><a href="https://www.amazon.com/dp/0735214484">Range</a></li>
+            <li><a href="https://www.amazon.com/dp/1455586692">Deep Work</a></li>
+            <li><a href="https://www.amazon.com/dp/0735216355">Thinking in Bets</a></li>
+            <li><a href="https://www.amazon.com/dp/0593086112">Clear Thinking</a></li>
+            <li><a href="https://www.amazon.com/dp/B09QF6Q421">The Pathless Path</a></li>
+            <li><a href="https://www.amazon.com/dp/1736633309">Continuous Discovery Habits</a></li>
+            <li><a href="https://www.amazon.com/dp/0446563048">Delivering Happiness</a></li>
+            <li><a href="https://www.amazon.com/dp/0593594649">Creativity, Inc.</a></li>
+            <li><a href="https://www.amazon.com/dp/0593077229">Sprint</a></li>
+            <li><a href="https://www.amazon.com/dp/1471146715">Shoe Dog</a></li>
+            <li><a href="https://www.amazon.com/dp/0399592091">The Ride of a Lifetime</a></li>
+            <li><a href="https://www.amazon.com/dp/1982181281">Elon Musk</a></li>
+            <li>Video course on US stocks and options (196 transcribed videos)</li>
+          </ul>
+        </details>
+        <details class="lib">
+          <summary>Business Negotiation and Conflict Resolution Library (10 books)</summary>
+          <ul class="titles">
+            <li><a href="https://www.amazon.com/dp/071265528X">Getting to Yes</a></li>
+            <li><a href="https://www.amazon.com/dp/0062407805">Never Split the Difference</a></li>
+            <li><a href="https://www.amazon.com/dp/006124189X">Influence: The Psychology of Persuasion</a></li>
+            <li><a href="https://www.amazon.com/dp/1935166301">In Sheep's Clothing</a></li>
+            <li><a href="https://www.amazon.com/dp/0767924460">The Gaslight Effect</a></li>
+            <li><a href="https://www.amazon.com/dp/0691249385">On Gaslighting</a></li>
+            <li><a href="https://www.amazon.com/dp/1572242094">The Assertiveness Workbook</a></li>
+            <li><a href="https://www.amazon.com/dp/0310247454">Boundaries</a></li>
+            <li><a href="https://www.amazon.com/dp/1402224265">The Bully at Work</a></li>
+            <li><a href="https://www.amazon.com/dp/1260474186">Crucial Conversations</a></li>
+          </ul>
+        </details>
+        <details class="lib">
+          <summary>Health and Athletic Training Library (18 books, 2 databases)</summary>
+          <ul class="titles">
+            <li><a href="https://www.amazon.com/dp/0525541527">Burn</a></li>
+            <li><a href="https://www.amazon.com/dp/0307272702">Why We Get Fat</a></li>
+            <li><a href="https://www.amazon.com/dp/0967145651">A Guide to Flexible Dieting</a></li>
+            <li><a href="https://www.amazon.com/dp/0967145643">The Rapid Fat Loss Handbook</a></li>
+            <li><a href="https://www.amazon.com/dp/1782551905">The Renaissance Diet 2.0</a></li>
+            <li><a href="https://www.amazon.com/dp/184126296X">Sports Nutrition: From Lab to Kitchen</a></li>
+            <li><a href="https://www.amazon.com/dp/1090912188">The Muscle and Strength Pyramid: Nutrition</a></li>
+            <li><a href="https://www.amazon.com/dp/125008119X">The Hungry Brain</a></li>
+            <li><a href="https://www.amazon.com/dp/1492597678">Science and Development of Muscle Hypertrophy</a></li>
+            <li><a href="https://www.amazon.com/dp/B08WP9GK36">Scientific Principles of Hypertrophy Training</a></li>
+            <li><a href="https://www.amazon.com/dp/109091282X">The Muscle and Strength Pyramid: Training</a></li>
+            <li><a href="https://www.amazon.com/dp/0593236599">Outlive</a></li>
+            <li><a href="https://www.amazon.com/dp/0593712641">Good Energy</a></li>
+            <li><a href="https://www.amazon.com/dp/1501144316">Why We Sleep</a></li>
+            <li><a href="https://www.amazon.com/dp/1628602619">Unplugged</a></li>
+            <li><a href="https://www.amazon.com/dp/0735213615">Breath</a></li>
+            <li><a href="https://www.amazon.com/dp/193834023X">Training for the New Alpinism</a></li>
+            <li><a href="https://www.amazon.com/dp/B0884JYFS4">Ultimate MMA Conditioning</a></li>
+            <li><a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a> (nutrition database, 13,588 foods)</li>
+            <li><a href="https://pacompendium.com/">2011 Compendium of Physical Activities</a> (energy costs of 821 activities)</li>
+          </ul>
+        </details>
+        <details class="lib">
+          <summary>Wilderness Survival Skills with Primitive Tools Library (4 books, 16 Reddit communities, 5 YouTube channels)</summary>
+          <ul class="titles">
+            <li><a href="https://www.amazon.com/dp/1777283809">Thrive: Long-Term Wilderness Survival Guide</a></li>
+            <li><a href="https://www.amazon.com/dp/0061733199">SAS Survival Handbook</a></li>
+            <li><a href="https://www.amazon.com/dp/0756690382">The Survival Handbook: Essential Skills for Outdoor Adventure</a></li>
+            <li><a href="https://www.amazon.com/dp/0470407654">Be Expert with Map and Compass</a></li>
+            <li>16 Reddit communities on specific topics (e.g., Bushcraft and Hide Tanning)</li>
+            <li>Five YouTube channels (e.g., <a href="https://www.youtube.com/@clayhayeshunter">Clay Hayes</a> and <a href="https://www.youtube.com/@Woniya-TimelessWays">Woniya- Timeless Ways</a>)</li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" id="skills" aria-labelledby="h-skills">
+    <h2 class="group-title" id="h-skills">Selected Skills</h2>
     <ul class="uses three">
       <li id="loop-improve">
         <h3>Loop improve</h3>
-        <p class="lead">I built it for problems complex enough to repay several debate rounds and open-ended enough that agents' answers differ widely, not for everything.</p>
-        <p>Open-ended problems have no single correct answer, and an agent's output varies from run to run. One answer can still be better than another, so I trust no single model. Several agents work on the problem independently, then challenge each other's findings in debate rounds, with cheaper models gathering and checking and a stronger model judging. Besides writing, I use it for exploratory data analysis and for choices of taste between two sensible answers.</p>
+        <p class="lead">I built it for problems complex enough to repay several debate rounds and open-ended enough that agents' answers differ widely.</p>
+        <div class="flow" role="group" aria-label="Diagram of one round: independent reviewers, a judge, an optional debate, checkers with a claims ledger, a reader, then me. My substance comments start the next round; three conditions stop the loop.">
+          <div class="ring">
+            <div class="bx tk">
+              <p class="n">Task and plan</p>
+              <p>Starts when I say go</p>
+            </div>
+            <div class="k p1" aria-hidden="true"></div>
+            <div class="bx many rv">
+              <p class="n">Independent reviewers</p>
+              <p>Cheaper models</p>
+              <p>Some see everything, others only the draft</p>
+            </div>
+            <div class="k p2" aria-hidden="true"></div>
+            <div class="bx top jd">
+              <p class="n">Judge</p>
+              <p>Stronger model</p>
+              <p>Drafts from verified claims only</p>
+            </div>
+            <div class="k p3" aria-hidden="true"></div>
+            <div class="bx many opt db">
+              <p class="n">Debate, when I opt in</p>
+              <p>Five cheaper models, two turns</p>
+              <p>Bring a new finding or pass</p>
+            </div>
+            <div class="k kd p4" aria-hidden="true"></div>
+            <div class="bx many ck">
+              <p class="n">Checkers</p>
+              <p>Cheaper models try to refute each claim</p>
+              <p>On a split, a stronger model arbitrates</p>
+            </div>
+            <div class="ix" aria-hidden="true"></div>
+            <div class="doc lg"><p>Claims ledger</p></div>
+            <div class="k ku ia" aria-hidden="true"></div>
+            <div class="k kl p5" aria-hidden="true"></div>
+            <div class="bx rd">
+              <p class="n">Reader</p>
+              <p>Sees only the draft and its audience</p>
+              <p>What to skip? What is missing?</p>
+            </div>
+            <div class="k kl p6" aria-hidden="true"></div>
+            <div class="bx hm">
+              <p class="n">Me (human)</p>
+              <p>Read and comment</p>
+            </div>
+            <div class="lb"><p>Substance: next round</p></div>
+            <div class="k kl p7" aria-hidden="true"></div>
+            <div class="bx st">
+              <p class="n">Stop when</p>
+              <p>I comment only on wording</p>
+              <p>a round adds no surviving major finding</p>
+              <p>the arbitrator or I call it</p>
+            </div>
+          </div>
+        </div>
+        <p>I use it to revise academic writing, to explore data, and to make choices of taste among several sensible solutions.</p>
+        <p>Note: This skill burns tokens fast. Reserve it for tasks that are both open-ended and complex, and watch the model tiers and the stopping rules of the debate-improve loop.</p>
         <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/loop-improve">skills/loop-improve on GitHub</a></p>
       </li>
       <li id="orchestrate-workers">
         <h3>Orchestrate workers</h3>
         <p class="lead">I built it for large jobs with connected stages, such as data gathering, cleaning and analysis, where each stage needs its own context and I review its output before the next begins.</p>
-        <p>A coordinating session plans the job and audits the results, and each worker runs in its own Claude Code or Codex window. Subagents started inside one session hand back a summary, but here I can follow the whole job through the coordinator and open any worker's full transcript when the stakes are high. Each worker reads one self-contained instruction file and writes one output file, so every step is saved on disk and can be traced and rerun.</p>
+        <div class="flow" role="group" aria-label="Diagram: I control the job at two levels. I see the whole job's progress at the coordinator, and I step in to any worker directly and read its full transcript. The job runs in stages with my review between them.">
+          <div class="strip">
+            <div class="chev"><p>Data gathering</p></div>
+            <div class="ar" aria-hidden="true"></div>
+            <div class="gate"><p>I review</p></div>
+            <div class="ar" aria-hidden="true"></div>
+            <div class="chev now"><p>Cleaning</p></div>
+            <div class="ar" aria-hidden="true"></div>
+            <div class="gate"><p>I review</p></div>
+            <div class="ar" aria-hidden="true"></div>
+            <div class="chev"><p>Analysis</p></div>
+          </div>
+          <div class="zoom" aria-hidden="true"></div>
+          <div class="stage">
+            <p class="t">Inside one stage</p>
+            <div class="pipe">
+              <div class="hu">
+                <p class="n">Me (human)</p>
+                <p class="see">I see the whole job's progress</p>
+                <p class="step">I step in to any worker directly and read its full transcript</p>
+              </div>
+              <div class="arm" aria-hidden="true"></div>
+              <div class="bx co">
+                <p class="n">Coordinator session</p>
+                <p>Plans the job, audits every output, tracks each worker in the index</p>
+              </div>
+              <div class="hz" aria-hidden="true"></div>
+              <div class="wire y1">
+                <div class="k kd" aria-hidden="true"></div>
+                <div class="doc"><p>Instruction file</p></div>
+                <div class="k kd in" aria-hidden="true"></div>
+              </div>
+              <div class="win x1">
+                <p class="n">Worker 1</p>
+                <p>Claude Code window</p>
+              </div>
+              <div class="wire ou v1">
+                <div class="k ku" aria-hidden="true"></div>
+                <div class="doc"><p>Output file</p></div>
+                <div class="k ku in" aria-hidden="true"></div>
+              </div>
+              <div class="up b1" aria-hidden="true"></div>
+              <div class="wire y2">
+                <div class="k kd" aria-hidden="true"></div>
+                <div class="doc"><p>Instruction file</p></div>
+                <div class="k kd in" aria-hidden="true"></div>
+              </div>
+              <div class="win x2">
+                <p class="n">Worker 2</p>
+                <p>Codex window</p>
+              </div>
+              <div class="wire ou v2">
+                <div class="k ku" aria-hidden="true"></div>
+                <div class="doc"><p>Output file</p></div>
+                <div class="k ku in" aria-hidden="true"></div>
+              </div>
+              <div class="up b2" aria-hidden="true"></div>
+              <div class="wire y3">
+                <div class="k kd" aria-hidden="true"></div>
+                <div class="doc"><p>Instruction file</p></div>
+                <div class="k kd in" aria-hidden="true"></div>
+              </div>
+              <div class="win x3">
+                <p class="n">Worker 3</p>
+                <p>Claude Code window</p>
+              </div>
+              <div class="wire ou v3">
+                <div class="k ku" aria-hidden="true"></div>
+                <div class="doc"><p>Output file</p></div>
+                <div class="k ku in" aria-hidden="true"></div>
+              </div>
+              <div class="up b3" aria-hidden="true"></div>
+            </div>
+            <p class="rule1">Every handoff is a file on disk, so each step can be traced and rerun.</p>
+          </div>
+        </div>
+        <p>I step in to any worker directly and read its full transcript, across Claude Code and Codex in one job. <strong>This is not feasible with the default agent teams in either one.</strong></p>
         <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/orchestrate-workers">skills/orchestrate-workers on GitHub</a></p>
       </li>
       <li id="verify-claims">
         <h3>Verify claims</h3>
         <p class="lead">I built it for descriptive reports that draw on many sources, such as literature reviews and working documents for coauthors, where one agent cannot keep every article and book in view and each claim must be checked against its source.</p>
-        <p>One agent put a person on a report's byline who was not an author; another wrote that a count was "verified from the CSV" when it came from a README and was 166 too high. Whether a claim names a source is a yes-or-no test that a hook runs deterministically. Reliability also depends on whether the source says it. Here read-only subagents try to refute each claim and quote the line that decides it; repairs are proposed, never applied.</p>
+        <div class="flow" role="group" aria-label="Diagram: a claim passes two gates. A hook checks that it names a source; read-only subagents then try to refute it against that source. Every verdict enters a claims ledger, and I decide on each proposed repair.">
+          <div class="gates">
+            <div class="bx cl">
+              <p class="n">Claim in a report</p>
+            </div>
+            <div class="k e1" aria-hidden="true"></div>
+            <div class="bx post h1g">
+              <p class="t">Gate 1: a hook</p>
+              <p class="n">Does it name a source?</p>
+              <p>A deterministic yes or no</p>
+            </div>
+            <div class="k kd no"><p>no</p></div>
+            <div class="bx bl"><p>Blocked</p></div>
+            <div class="k e2"><p>yes</p></div>
+            <div class="bx post h2g">
+              <p class="t">Gate 2: subagents</p>
+              <p class="n">Does the source say it?</p>
+              <p>Read-only, they try to refute the claim and quote the deciding line</p>
+            </div>
+            <div class="bx blind nb"><p>Given the claim, never the report's conclusion</p></div>
+            <div class="k e3" aria-hidden="true"></div>
+            <div class="vs">
+              <p class="ok">Verified</p>
+              <p>Unsupported</p>
+              <p>Contradicted</p>
+              <p>Unverifiable</p>
+            </div>
+            <div class="k e4" aria-hidden="true"></div>
+            <div class="doc ld"><p>Claims ledger</p></div>
+            <div class="k kd e5" aria-hidden="true"></div>
+            <div class="bx rp">
+              <p class="n">Proposed repair</p>
+              <p>Cut, hedge or relabel</p>
+            </div>
+            <div class="k e6" aria-hidden="true"></div>
+            <div class="bx hm"><p class="n">I decide</p></div>
+          </div>
+        </div>
+        <p>One agent put a person on a report's byline who was not an author; another wrote that a count was "verified from the CSV" when it came from a README and was 166 too high.</p>
         <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/skills/verify-claims">skills/verify-claims on GitHub</a></p>
       </li>
     </ul>
   </section>
 
-  <section class="part" id="hooks" aria-labelledby="h-hooks">
-    <h2 class="rule" id="h-hooks">Selected Hooks</h2>
+  <section class="group" id="hooks" aria-labelledby="h-hooks">
+    <h2 class="group-title" id="h-hooks">Selected Hooks</h2>
     <ul class="uses three">
       <li id="hooks-running">
         <h3>Keep the checks running and the costs capped</h3>
@@ -100,7 +524,7 @@
 </div>
 
 <footer>
-  <span>Last updated 2026-11-26</span>
+  <span>Last updated 2026-11-30</span>
   <span><a href="llms.txt">llms.txt</a> and <a href="facts.json">facts.json</a> for AI agents</span>
   <span>This site logs visits (IP address, approximate location, page viewed).</span>
   <button id="theme" type="button" aria-label="Change color theme">Theme: Auto</button>

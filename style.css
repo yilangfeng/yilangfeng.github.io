@@ -304,7 +304,7 @@ footer button {
 .e2body section.group:last-of-type { padding-bottom: 40px; }
 .e2body .group-title { font-weight: 400; font-size: clamp(1.55rem, 2.6vw, 1.85rem); line-height: 1.15; letter-spacing: -0.005em; color: var(--ink); margin: 0 0 8px; }
 .e2body .group-note { margin: 0 0 4px; }
-.e2body section.group > .table-wrap, .e2body section.group > ul.pubs { margin-top: 22px; }
+.e2body section.group > .table-wrap, .e2body section.group > ul.pubs, .e2body section.group > ul.uses { margin-top: 22px; }
 .e2body section.group section.part { padding-block: 26px 4px; }
 .e2body section.group section.part:last-of-type { padding-bottom: 4px; }
 .e2body .courses .yrs { display: block; color: var(--faint); font-size: 0.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 2px; }
@@ -320,6 +320,276 @@ footer button {
 .e2body section.part:last-of-type { padding-bottom: 32px; }
 .e2body .uses.three { grid-template-columns: minmax(0, 1fr); }
 .e2body .uses.three li { padding-bottom: 10px; }
+/* Round 17: Selected Workflows on ai.html (book lists in collapsed details) */
+.e2body .uses details.lib { margin-top: 6px; }
+.e2body .uses p + details.lib { margin-top: 12px; }
+.e2body .uses details.lib summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+.e2body .uses details.lib summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.e2body .uses ul.titles { list-style: none; margin: 4px 0 8px; padding-left: 1.1em; columns: 2; column-gap: 28px; font-size: 0.92rem; line-height: 1.35; }
+.e2body .uses ul.titles li { border-top: 0; padding: 1px 0 2px; break-inside: avoid; }
+@media (max-width: 760px) { .e2body .uses ul.titles { columns: 1; } }
+/* Round 17: diagram in li#long-running (every label is a p, so the editor can change it; arrows are CSS) */
+.e2body .flow { container-type: inline-size; margin: 16px 0 10px; font-size: 0.9rem; line-height: 1.3; text-align: center; }
+.e2body .flow p { margin: 0; max-width: none; }
+.e2body .flow .n, .e2body .flow .t { font-weight: 600; }
+.e2body .flow .bx { border: 1px solid var(--faint); border-radius: 5px; background: var(--bg); padding: 8px 10px; min-width: 0; }
+.e2body .flow .me, .e2body .flow .coord { width: min(100%, 23rem); margin-inline: auto; }
+.e2body .flow .me .n, .e2body .flow .coord .n { font-size: 1.02rem; }
+.e2body .flow .coord { border: 2px solid var(--accent); }
+.e2body .flow .never { color: var(--warn); font-weight: 600; }
+.e2body .flow .updown { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; color: var(--mute); }
+.e2body .flow .updown p:first-child { text-align: right; }
+.e2body .flow .updown p:last-child { text-align: left; }
+/* arrows: the line is a background stripe, the heads are border triangles; color follows --accent */
+.e2body .flow .ar { position: relative; flex: 0 0 22px; align-self: center; height: 12px; background: linear-gradient(var(--accent), var(--accent)) left center / calc(100% - 6px) 2px no-repeat; }
+.e2body .flow .ar::after { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 6px 0 6px 8px; border-color: transparent transparent transparent var(--accent); }
+.e2body .flow .ar.v { height: 40px; width: 12px; margin-inline: auto; background: linear-gradient(var(--accent), var(--accent)) center top / 2px calc(100% - 6px) no-repeat; }
+.e2body .flow .ar.v::after { right: auto; top: auto; left: 0; bottom: 0; border-width: 8px 6px 0; border-color: var(--accent) transparent transparent; }
+.e2body .flow .ar.both { background-position: center; background-size: 2px calc(100% - 12px); }
+.e2body .flow .ar.both::before { content: ""; position: absolute; left: 0; top: 0; border-style: solid; border-width: 0 6px 8px; border-color: transparent transparent var(--accent); }
+.e2body .flow .ar.drop { height: 42px; margin-bottom: -14px; z-index: 1; }
+.e2body .flow .guard { border: 2px dashed var(--warn); border-radius: 8px; padding: 12px 12px 10px; }
+.e2body .flow .stage { border: 1px solid var(--rule); border-radius: 6px; background: var(--accent-soft); padding: 10px 12px 12px; }
+.e2body .flow .stage > .t { color: var(--accent); font-size: 1.02rem; margin-bottom: 10px; }
+.e2body .flow .relay { display: flex; align-items: stretch; padding-inline: 22px; position: relative; }
+.e2body .flow .worker { flex: 1 1 0; border: 2px solid var(--accent); padding: 7px 6px 8px; display: flex; flex-direction: column; }
+.e2body .flow .worker .n { font-size: 1.05rem; }
+.e2body .flow .worker .c { color: var(--mute); margin-top: auto; padding-top: 6px; }
+.e2body .flow .meter { height: 8px; border: 1px solid var(--accent); border-radius: 4px; background: linear-gradient(var(--accent), var(--accent)) left / 88% 100% no-repeat; }
+.e2body .flow .meter.some { background-size: 35% 100%; }
+.e2body .flow .doc { flex: 0 0 68px; align-self: center; border: 1px solid var(--ink); background: linear-gradient(225deg, var(--accent-soft) 9px, var(--ink) 9px, var(--ink) 10px, var(--bg) 10px); padding: 13px 4px 11px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%); }
+.e2body .flow .goeson { position: absolute; right: 0; top: 50%; width: 16px; border-top: 4px dotted var(--accent); margin-top: -2px; }
+.e2body .flow .zoom { width: 0; height: 18px; margin-inline: auto; border-left: 2px dotted var(--accent); }
+.e2body .flow .inside { border: 1px dashed var(--accent); border-radius: 6px; padding: 8px 10px 10px; background: var(--card); }
+.e2body .flow .inside > .t { color: var(--mute); }
+.e2body .flow .tiers { display: flex; align-items: stretch; margin-top: 6px; }
+.e2body .flow .tiers .bx { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; }
+.e2body .flow .tiers .ow { flex: 1.45 1 0; margin-top: 22px; border-style: dashed; }
+.e2body .flow .tiers .scr { flex: 0.8 1 0; margin-top: 22px; background: var(--accent-soft); }
+.e2body .flow .tiers .fr { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.e2body .flow .caps { padding-top: 10px; }
+.e2body .flow .caps .t { color: var(--warn); font-size: 1.02rem; }
+.e2body .flow .three-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; margin: 4px 0 6px; }
+.e2body .flow .amt { font-weight: 600; font-size: 1.05rem; }
+.e2body .flow .enf { color: var(--mute); }
+@container (max-width: 560px) {
+  .e2body .flow .relay { flex-direction: column; padding: 0 0 16px; }
+  .e2body .flow .tiers { flex-direction: column; }
+  .e2body .flow .tiers .bx { margin-top: 0; flex: none; }
+  .e2body .flow .worker, .e2body .flow .tiers .bx { flex: none; }
+  .e2body .flow .relay .ar, .e2body .flow .tiers .ar { flex: 0 0 24px; width: 12px; height: 24px; background: linear-gradient(var(--accent), var(--accent)) center top / 2px calc(100% - 6px) no-repeat; }
+  .e2body .flow .relay .ar::after, .e2body .flow .tiers .ar::after { right: auto; top: auto; left: 0; bottom: 0; border-width: 8px 6px 0; border-color: var(--accent) transparent transparent; }
+  .e2body .flow .doc { flex: none; width: 124px; padding-block: 8px; }
+  .e2body .flow .worker { width: min(100%, 15rem); align-self: center; }
+  .e2body .flow .goeson { top: auto; bottom: 2px; right: calc(50% - 2px); width: 0; height: 14px; border-top: 0; border-left: 4px dotted var(--accent); }
+  .e2body .flow .zoom { border-left: 0; height: 8px; }
+  .e2body .flow .three-caps { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+/* Round 17: verification loop in the same diagram */
+.e2body .flow .feed { position: relative; height: 34px; }
+.e2body .flow .feed p { position: absolute; left: calc(50% + 12px); top: 8px; color: var(--mute); }
+.e2body .flow .feed .k { position: absolute; inset: 0; z-index: 1; }
+.e2body .flow .vgrid { display: grid; grid-template-columns: minmax(0, 0.9fr) 18px minmax(0, 1.1fr) 18px minmax(0, 1.15fr) 18px minmax(0, 1.1fr) 26px minmax(0, 1fr); grid-template-rows: auto 34px auto; font-size: 0.87rem; line-height: 1.25; }
+.e2body .flow .vgrid .bx { padding: 7px 5px; display: flex; flex-direction: column; justify-content: center; }
+.e2body .flow .vgrid .g2, .e2body .flow .vgrid .g3 { border: 2px solid var(--accent); }
+.e2body .flow .vgrid .g4 { border: 2px solid var(--warn); }
+.e2body .flow .vgrid .g4 .n { color: var(--warn); }
+.e2body .flow .vgrid .g5 { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.e2body .flow .vgrid .rw { border: 2px dashed var(--warn); }
+.e2body .flow .vgrid .blind { border-style: dotted; background: none; color: var(--mute); align-self: start; }
+.e2body .flow .g1 { grid-area: 1 / 1; } .e2body .flow .a1 { grid-area: 1 / 2; } .e2body .flow .g2 { grid-area: 1 / 3; }
+.e2body .flow .a2 { grid-area: 1 / 4; } .e2body .flow .g3 { grid-area: 1 / 5; } .e2body .flow .a3 { grid-area: 1 / 6; }
+.e2body .flow .g4 { grid-area: 1 / 7; } .e2body .flow .a4 { grid-area: 1 / 8; } .e2body .flow .g5 { grid-area: 1 / 9; }
+.e2body .flow .u1 { grid-area: 2 / 1; } .e2body .flow .d2 { grid-area: 2 / 3; } .e2body .flow .d4 { grid-area: 2 / 7; } .e2body .flow .u5 { grid-area: 2 / 9; }
+.e2body .flow .ret { grid-area: 3 / 1 / 4 / 3; } .e2body .flow .w2 { grid-area: 3 / 3; } .e2body .flow .w3 { grid-area: 3 / 5; }
+.e2body .flow .w4 { grid-area: 3 / 7; } .e2body .flow .a5 { grid-area: 3 / 8; } .e2body .flow .w5 { grid-area: 3 / 9; }
+/* arrow cells: --l is the line box, --h the head; right by default */
+.e2body .flow .k { position: relative; --c: var(--accent); }
+.e2body .flow .d2, .e2body .flow .d4, .e2body .flow .u1, .e2body .flow .ret, .e2body .flow .a5, .e2body .flow .u5 { --c: var(--warn); }
+.e2body .flow .k::before, .e2body .flow .k::after, .e2body .flow .ret::before, .e2body .flow .ret::after { content: ""; position: absolute; }
+.e2body .flow .k::before { background: var(--c); inset: calc(50% - 1px) 6px calc(50% - 1px) 0; }
+.e2body .flow .k::after { background: var(--c); width: 8px; height: 12px; right: 0; top: calc(50% - 6px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.e2body .flow .kd::before, .e2body .flow .d2::before, .e2body .flow .d4::before { inset: 0 calc(50% - 1px) 6px calc(50% - 1px); }
+.e2body .flow .kd::after, .e2body .flow .d2::after, .e2body .flow .d4::after { width: 12px; height: 8px; right: calc(50% - 6px); top: auto; bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.e2body .flow .u1::before, .e2body .flow .u5::before { inset: 6px calc(50% - 1px) 0 calc(50% - 1px); }
+.e2body .flow .u1::after, .e2body .flow .u5::after { width: 12px; height: 8px; right: calc(50% - 6px); top: 0; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.e2body .flow .d2 p, .e2body .flow .d4 p { position: absolute; left: calc(50% + 9px); top: 7px; color: var(--warn); white-space: nowrap; }
+.e2body .flow .a4 p { position: absolute; left: 0; right: 4px; bottom: calc(50% + 4px); color: var(--accent); }
+.e2body .flow .ret { position: relative; display: flex; align-items: end; justify-content: center; --c: var(--warn); }
+.e2body .flow .ret::before { left: calc((100% - 18px) / 2 - 1px); right: 0; top: 0; height: 50%; border-left: 2px solid var(--c); border-bottom: 2px solid var(--c); border-bottom-left-radius: 6px; }
+.e2body .flow .ret::after { display: none; }
+.e2body .flow .ret p { color: var(--warn); font-weight: 600; padding-right: 18px; }
+.e2body .flow .one { color: var(--warn); font-weight: 600; }
+.e2body .flow .soft { font-weight: 400; font-size: 0.9rem; color: var(--mute); }
+.e2body .flow .tiers .ow { flex-grow: 1.2; }
+.e2body .flow .tiers .scr { flex-grow: 0.7; }
+.e2body .flow .tiers .fr { flex-grow: 1.2; }
+.e2body .flow .rules { margin-top: 12px; border-top: 1px solid var(--faint); padding-top: 8px; }
+.e2body .flow .rules > .t { color: var(--accent); }
+.e2body .flow .rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin-top: 4px; }
+.e2body .flow .why { color: var(--warn); font-style: italic; }
+@container (max-width: 560px) {
+  .e2body .flow .vgrid { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); grid-template-rows: auto 28px auto 28px auto 28px auto 34px auto; }
+  .e2body .flow .g1 { grid-area: 1 / 1; } .e2body .flow .a1 { grid-area: 2 / 1; } .e2body .flow .g2 { grid-area: 3 / 1; }
+  .e2body .flow .a2 { grid-area: 4 / 1; } .e2body .flow .g3 { grid-area: 5 / 1; } .e2body .flow .a3 { grid-area: 6 / 1; }
+  .e2body .flow .g4 { grid-area: 7 / 1; } .e2body .flow .a4 { grid-area: 8 / 1; } .e2body .flow .g5 { grid-area: 9 / 1; }
+  .e2body .flow .ret { grid-area: 1 / 2 / 2 / 4; } .e2body .flow .u1 { grid-area: 2 / 3; } .e2body .flow .d2 { grid-area: 3 / 2; } .e2body .flow .w2 { grid-area: 3 / 3; }
+  .e2body .flow .vgrid .blind { grid-area: 5 / 3; align-self: center; }
+  .e2body .flow .d4 { grid-area: 7 / 2; } .e2body .flow .w4 { grid-area: 7 / 3; } .e2body .flow .a5 { grid-area: 8 / 3; } .e2body .flow .w5 { grid-area: 9 / 3; } .e2body .flow .u5 { grid-area: 9 / 2; }
+  .e2body .flow :is(.a1, .a2, .a3, .a4, .a5)::before { inset: 0 calc(50% - 1px) 6px calc(50% - 1px); }
+  .e2body .flow :is(.a1, .a2, .a3, .a4, .a5)::after { width: 12px; height: 8px; right: calc(50% - 6px); top: auto; bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .e2body .flow :is(.d2, .d4)::before { inset: calc(50% - 1px) 6px calc(50% - 1px) 0; }
+  .e2body .flow :is(.d2, .d4)::after { width: 8px; height: 12px; right: 0; top: calc(50% - 6px); bottom: auto; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .e2body .flow .u5::before { inset: calc(50% - 1px) 0 calc(50% - 1px) 6px; }
+  .e2body .flow .u5::after { width: 8px; height: 12px; right: auto; left: 0; top: calc(50% - 6px); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .e2body .flow .u1::before { inset: 0 calc(50% - 1px); }
+  .e2body .flow .u1::after { display: none; }
+  .e2body .flow .ret::before { left: 6px; right: calc((100% - 44px) / 2 - 1px); top: calc(50% - 1px); bottom: 0; height: auto; border: 0; border-top: 2px solid var(--c); border-right: 2px solid var(--c); border-radius: 0 6px 0 0; }
+  .e2body .flow .ret::after { display: block; left: 0; top: calc(50% - 6px); width: 8px; height: 12px; background: var(--c); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .e2body .flow .ret { align-items: start; } .e2body .flow .ret p { padding: 0; }
+  .e2body .flow .d2 p, .e2body .flow .d4 p { left: 0; right: 0; top: auto; bottom: calc(50% + 8px); white-space: normal; }
+  .e2body .flow .a4 p { left: calc(50% + 10px); right: auto; bottom: auto; top: 6px; }
+  .e2body .flow .rgrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+/* end of the diagram */
+/* Round 17: diagrams in li#loop-improve (.ring), li#orchestrate-workers (.strip, .pipe) and li#verify-claims (.gates); .flow, .bx, .k, .ar, .doc as above */
+.e2body .flow :is(.ring, .pipe, .gates) { display: grid; font-size: 0.97em; line-height: 1.27; }
+.e2body .flow :is(.ring, .pipe, .gates) p, .e2body .flow .rule1 { text-wrap: balance; }
+.e2body .flow :is(.ring, .pipe, .gates) > .bx { padding: 8px; display: flex; flex-direction: column; justify-content: center; }
+.e2body .flow :is(.ring, .pipe, .gates) > .doc { align-self: center; padding: 12px 4px 10px; }
+.e2body .flow :is(.ring, .pipe, .gates) > .hm { border: 2px solid var(--warn); }
+.e2body .flow :is(.ring, .pipe, .gates) > .hm .n { color: var(--warn); }
+/* left and up arrows, next to .k (right) and .kd (down) */
+.e2body .flow .kl::before { inset: calc(50% - 1px) 0 calc(50% - 1px) 6px; }
+.e2body .flow .kl::after { right: auto; left: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.e2body .flow .ku::before { inset: 6px calc(50% - 1px) 0 calc(50% - 1px); }
+.e2body .flow .ku::after { width: 12px; height: 8px; right: calc(50% - 6px); top: 0; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+/* round loop */
+.e2body .flow .ring { padding: 0 9px 9px 0; grid-template-columns: minmax(0, 0.88fr) 30px minmax(0, 1.1fr) 38px minmax(0, 1fr) 38px minmax(0, 1.1fr); grid-template-rows: auto 26px auto 26px auto; }
+.e2body .flow .ring .tk { grid-area: 1 / 1; } .e2body .flow .ring .p1 { grid-area: 1 / 2; } .e2body .flow .ring .rv { grid-area: 1 / 3; }
+.e2body .flow .ring .p2 { grid-area: 1 / 4; } .e2body .flow .ring .jd { grid-area: 1 / 5; } .e2body .flow .ring .p3 { grid-area: 1 / 6; } .e2body .flow .ring .db { grid-area: 1 / 7; }
+.e2body .flow .ring .p4 { grid-area: 2 / 7 / 5 / 8; margin-left: 36%; } .e2body .flow .ring .ck { grid-area: 5 / 7; } .e2body .flow .ring .ix { grid-area: 3 / 6 / 5 / 8; }
+.e2body .flow .ring .lg { grid-area: 3 / 5; } .e2body .flow .ring .ia { grid-area: 2 / 5; } .e2body .flow .ring .p5 { grid-area: 5 / 6; }
+.e2body .flow .ring .rd { grid-area: 5 / 5; } .e2body .flow .ring .p6 { grid-area: 5 / 4; } .e2body .flow .ring .hm { grid-area: 5 / 3; }
+.e2body .flow .ring .lb { grid-area: 2 / 3 / 5 / 4; } .e2body .flow .ring .p7 { grid-area: 5 / 2; } .e2body .flow .ring .st { grid-area: 3 / 1 / 6 / 2; gap: 5px; border: 2px solid var(--warn); align-self: end; min-height: 100%; }
+.e2body .flow .ring .tk { align-self: center; }
+.e2body .flow .ring .many { border: 2px solid var(--accent); box-shadow: 3px 3px 0 var(--bg), 4px 4px 0 var(--accent), 7px 7px 0 var(--bg), 8px 8px 0 var(--accent); }
+.e2body .flow .ring .opt { border-style: dashed; }
+.e2body .flow .ring .top { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.e2body .flow .ring .rd { border: 2px solid var(--accent); }
+.e2body .flow .ring .st .n { color: var(--warn); }
+.e2body .flow .ring :is(.p7) { --c: var(--warn); }
+.e2body .flow .ring :is(.p2, .p4) { z-index: 1; }
+.e2body .flow .ring .lb { position: relative; display: flex; align-items: center; }
+.e2body .flow .ring .lb::before { content: ""; position: absolute; left: calc(30% - 3px); width: 6px; top: 20px; bottom: 0; background: var(--warn); }
+.e2body .flow .ring .lb::after { content: ""; position: absolute; left: calc(30% - 11px); width: 22px; height: 14px; top: 9px; background: var(--warn); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.e2body .flow .ring .lb p { margin-left: calc(30% + 14px); text-align: left; color: var(--warn); font-weight: 600; }
+.e2body .flow .ring .ix { position: relative; }
+.e2body .flow .ring .ix::before { content: ""; position: absolute; left: 6px; width: 28%; top: calc((100% - 26px) / 2 - 1px); bottom: 0; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); border-top-right-radius: 6px; }
+.e2body .flow .ring .ix::after { content: ""; position: absolute; left: 0; width: 8px; height: 12px; top: calc((100% - 26px) / 2 - 6px); background: var(--accent); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+/* staged pipeline; the filled human block and its thick arms come first, the rest is thin */
+.e2body .flow .strip { display: flex; align-items: center; }
+.e2body .flow .chev { flex: 1 1 0; padding: 7px 16px; background: var(--accent-soft); color: var(--mute); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.e2body .flow .chev:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+.e2body .flow .chev.now { color: var(--accent); font-weight: 600; }
+.e2body .flow .gate { flex: none; border: 1px solid var(--warn); border-radius: 999px; padding: 2px 12px; color: var(--warn); }
+.e2body .flow .pipe { grid-template-columns: 154px 40px minmax(0, 1fr) 8px minmax(0, 1fr) 8px minmax(0, 1fr); grid-template-rows: auto auto auto 46px; }
+.e2body .flow .pipe .hu { grid-area: 1 / 1 / 5 / 2; border-radius: 6px; background: var(--warn); color: var(--bg); padding: 12px 10px; display: flex; flex-direction: column; font-weight: 600; }
+.e2body .flow .pipe .hu .n { font-size: 1.15rem; margin-bottom: 8px; }
+.e2body .flow .pipe .hu .step { margin-top: auto; }
+.e2body .flow .pipe .co { grid-area: 1 / 3 / 2 / 8; border: 2px solid var(--accent); min-height: 92px; }
+.e2body .flow .pipe .x1 { grid-area: 3 / 3; } .e2body .flow .pipe .x2 { grid-area: 3 / 5; } .e2body .flow .pipe .x3 { grid-area: 3 / 7; }
+.e2body .flow .pipe .y1 { grid-area: 2 / 3; } .e2body .flow .pipe .y2 { grid-area: 2 / 5; } .e2body .flow .pipe .y3 { grid-area: 2 / 7; }
+.e2body .flow .pipe .v1 { grid-area: 2 / 3; } .e2body .flow .pipe .v2 { grid-area: 2 / 5; } .e2body .flow .pipe .v3 { grid-area: 2 / 7; }
+.e2body .flow .pipe .wire { width: 86px; justify-self: start; display: flex; flex-direction: column; }
+.e2body .flow .pipe .wire.ou { width: 62px; justify-self: end; }
+.e2body .flow .pipe .wire .k { height: 20px; }
+.e2body .flow .pipe .wire .doc { flex: 1 1 auto; align-self: stretch; padding: 9px 3px 7px; }
+.e2body .flow .win { border: 2px solid var(--accent); border-radius: 5px; background: var(--bg); min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+.e2body .flow .win .n { padding: 2px 4px 2px 28px; text-align: left; border-bottom: 1px solid var(--accent); background: radial-gradient(circle at 9px 50%, var(--accent) 2.5px, transparent 3px), radial-gradient(circle at 18px 50%, var(--accent) 2.5px, transparent 3px), var(--accent-soft); }
+.e2body .flow .win .n + p { padding: 7px 4px; margin-block: auto; }
+.e2body .flow .pipe .arm { grid-area: 1 / 2; position: relative; background: linear-gradient(var(--warn), var(--warn)) left center / calc(100% - 14px) 8px no-repeat; }
+.e2body .flow .pipe .arm::after { content: ""; position: absolute; right: 0; top: calc(50% - 13px); width: 16px; height: 26px; background: var(--warn); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.e2body .flow .pipe .hz { grid-area: 4 / 2 / 5 / 8; position: relative; }
+.e2body .flow .pipe .hz::before { content: ""; position: absolute; left: 0; right: calc((100% - 56px) / 6 - 4px); bottom: 8px; height: 8px; background: var(--warn); }
+.e2body .flow .pipe .up { position: relative; }
+.e2body .flow .pipe .b1 { grid-area: 4 / 3; } .e2body .flow .pipe .b2 { grid-area: 4 / 5; } .e2body .flow .pipe .b3 { grid-area: 4 / 7; }
+.e2body .flow .pipe .up::before { content: ""; position: absolute; left: calc(50% - 4px); width: 8px; top: 14px; bottom: 8px; background: var(--warn); }
+.e2body .flow .pipe .up::after { content: ""; position: absolute; left: calc(50% - 13px); width: 26px; height: 16px; top: 0; background: var(--warn); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.e2body .flow .rule1 { margin-top: 10px; color: var(--mute); }
+/* two gates */
+.e2body .flow .gates { grid-template-columns: minmax(0, 0.7fr) 24px minmax(0, 1.05fr) 40px minmax(0, 1.3fr) 24px minmax(0, 0.9fr) 28px minmax(0, 0.72fr); grid-template-rows: auto 28px auto; }
+.e2body .flow .gates .cl { grid-area: 1 / 1; align-self: center; padding-block: 12px; } .e2body .flow .gates .e1 { grid-area: 1 / 2; } .e2body .flow .gates .h1g { grid-area: 1 / 3; } .e2body .flow .gates .e2 { grid-area: 1 / 4; }
+.e2body .flow .gates .h2g { grid-area: 1 / 5; } .e2body .flow .gates .e3 { grid-area: 1 / 6; } .e2body .flow .gates .vs { grid-area: 1 / 7; } .e2body .flow .gates .e4 { grid-area: 1 / 8; } .e2body .flow .gates .ld { grid-area: 1 / 9; }
+.e2body .flow .gates .no { grid-area: 2 / 3; --c: var(--warn); } .e2body .flow .gates .bl { grid-area: 3 / 3; border: 2px dashed var(--warn); align-self: start; color: var(--warn); font-weight: 600; }
+.e2body .flow .gates .nb { grid-area: 2 / 5 / 4 / 6; align-self: start; margin-top: 6px; border-style: dotted; background: none; color: var(--mute); } .e2body .flow .gates .e5 { grid-area: 2 / 7; --c: var(--warn); } .e2body .flow .gates .rp { grid-area: 3 / 7; border: 2px dashed var(--warn); }
+.e2body .flow .gates .e6 { grid-area: 3 / 8; --c: var(--warn); } .e2body .flow .gates .hm { grid-area: 3 / 9; }
+.e2body .flow .gates .post { border: 1px solid var(--accent); border-inline: 6px solid var(--accent); border-radius: 0; background: var(--accent-soft); padding-inline: 8px; }
+.e2body .flow .gates .post .t { color: var(--accent); }
+.e2body .flow .gates .vs { display: flex; flex-direction: column; gap: 4px; justify-content: space-between; }
+.e2body .flow .gates .vs p { border: 1px solid var(--warn); color: var(--warn); border-radius: 5px; padding: 3px 4px; background: var(--bg); }
+.e2body .flow .gates .vs .ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.e2body .flow .gates .e2 p { position: absolute; left: 0; right: 6px; bottom: calc(50% + 5px); color: var(--accent); }
+.e2body .flow .gates .no p { position: absolute; left: calc(50% + 10px); top: 4px; color: var(--warn); }
+@container (max-width: 560px) {
+  .e2body .flow .ring { padding: 0; grid-template-columns: 34px minmax(0, 1fr) 46px; grid-template-rows: auto 24px auto 32px auto 24px auto 32px auto 32px auto 24px auto 24px auto; }
+  .e2body .flow .ring .k::before { inset: 0 calc(50% - 1px) 6px calc(50% - 1px); }
+  .e2body .flow .ring .k::after { width: 12px; height: 8px; right: calc(50% - 6px); left: auto; top: auto; bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .e2body .flow .ring .tk { grid-area: 1 / 2; } .e2body .flow .ring .p1 { grid-area: 2 / 2; } .e2body .flow .ring .rv { grid-area: 3 / 2; } .e2body .flow .ring .p2 { grid-area: 4 / 2; } .e2body .flow .ring .jd { grid-area: 5 / 2; }
+  .e2body .flow .ring .p3 { grid-area: 6 / 2; } .e2body .flow .ring .db { grid-area: 7 / 2; } .e2body .flow .ring .p4 { grid-area: 8 / 2; margin-left: 0; } .e2body .flow .ring .ck { grid-area: 9 / 2; } .e2body .flow .ring .p5 { grid-area: 10 / 2; }
+  .e2body .flow .ring .rd { grid-area: 11 / 2; } .e2body .flow .ring .p6 { grid-area: 12 / 2; } .e2body .flow .ring .hm { grid-area: 13 / 2; } .e2body .flow .ring .p7 { grid-area: 14 / 2; } .e2body .flow .ring .st { grid-area: 15 / 2; min-height: 0; }
+  .e2body .flow .ring .tk { align-self: stretch; }
+  .e2body .flow .ring .ia { display: none; }
+  .e2body .flow .ring .ix { grid-area: 5 / 1 / 10 / 2; }
+  .e2body .flow .ring .ix::before { left: 16px; right: 0; width: auto; top: 24px; bottom: 24px; border: 2px solid var(--accent); border-right: 0; border-radius: 6px 0 0 6px; }
+  .e2body .flow .ring .ix::after { left: auto; right: 0; top: 19px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .e2body .flow .ring .lg { grid-area: 7 / 1; width: 30px; justify-self: start; writing-mode: vertical-rl; padding: 14px 4px; clip-path: none; background: var(--bg); z-index: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .e2body .flow .ring .lb { grid-area: 3 / 3 / 14 / 4; justify-content: end; background: linear-gradient(var(--warn), var(--warn)) 0 calc(100% - 24px) / 20px 5px no-repeat; }
+  .e2body .flow .ring .lb::before { left: 14px; right: 14px; width: auto; top: 26px; bottom: 24px; background: none; border: 5px solid var(--warn); border-left: 0; border-radius: 0 8px 8px 0; }
+  .e2body .flow .ring .lb::after { left: 10px; top: 18px; width: 13px; height: 22px; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .e2body .flow .ring .lb p { writing-mode: vertical-rl; margin: 0; background: var(--bg); padding: 10px 0; width: 34px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .e2body .flow .strip { flex-direction: column; }
+  .e2body .flow .strip .ar { flex: 0 0 18px; width: 12px; height: 18px; background: linear-gradient(var(--accent), var(--accent)) center top / 2px calc(100% - 6px) no-repeat; }
+  .e2body .flow .strip .ar::after { right: auto; top: auto; left: 0; bottom: 0; border-width: 8px 6px 0; border-color: var(--accent) transparent transparent; }
+  .e2body .flow .strip .chev, .e2body .flow .strip .chev:first-child { flex: none; width: min(100%, 14rem); padding: 7px 10px; clip-path: none; border-radius: 5px; }
+  .e2body .flow .pipe { grid-template-columns: 38px minmax(0, 1fr) 22px 88px; grid-template-rows: auto 14px auto 24px auto auto 14px auto auto 14px auto auto; }
+  .e2body .flow .pipe .hu { grid-area: 1 / 1 / 2 / 5; gap: 4px; }
+  .e2body .flow .pipe .hu .n { margin-bottom: 2px; }
+  .e2body .flow .pipe .co { grid-area: 3 / 2 / 4 / 5; min-height: 0; }
+  .e2body .flow .pipe .x1 { grid-area: 5 / 2 / 7 / 3; } .e2body .flow .pipe .y1 { grid-area: 5 / 3 / 6 / 5; } .e2body .flow .pipe .v1 { grid-area: 6 / 3 / 7 / 5; }
+  .e2body .flow .pipe .x2 { grid-area: 8 / 2 / 10 / 3; } .e2body .flow .pipe .y2 { grid-area: 8 / 3 / 9 / 5; } .e2body .flow .pipe .v2 { grid-area: 9 / 3 / 10 / 5; }
+  .e2body .flow .pipe .x3 { grid-area: 11 / 2 / 13 / 3; } .e2body .flow .pipe .y3 { grid-area: 11 / 3 / 12 / 5; } .e2body .flow .pipe .v3 { grid-area: 12 / 3 / 13 / 5; }
+  .e2body .flow .pipe .wire, .e2body .flow .pipe .wire.ou { width: auto; justify-self: stretch; flex-direction: row; align-items: stretch; padding-block: 2px; }
+  .e2body .flow .pipe .wire .k { flex: 0 0 22px; height: auto; order: -1; }
+  .e2body .flow .pipe .wire .doc { width: auto; padding: 8px 3px 6px; }
+  .e2body .flow .pipe .wire:not(.ou) .k:not(.in), .e2body .flow .pipe .wire.ou .k:not(.in) { display: none; }
+  .e2body .flow .pipe .wire .k::before { inset: calc(50% - 1px) 0 calc(50% - 1px) 6px; }
+  .e2body .flow .pipe .wire .k::after { width: 8px; height: 12px; top: calc(50% - 6px); right: auto; bottom: auto; left: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .e2body .flow .pipe .wire.ou .k::before { inset: calc(50% - 1px) 6px calc(50% - 1px) 0; }
+  .e2body .flow .pipe .wire.ou .k::after { left: auto; right: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .e2body .flow .pipe .hz { grid-area: 4 / 4; }
+  .e2body .flow .pipe .hz::before { left: calc(50% - 1px); right: auto; width: 2px; top: 6px; bottom: 6px; height: auto; background: var(--accent); }
+  .e2body .flow .pipe .hz::after { content: ""; position: absolute; inset: 0 calc(50% - 6px); background: linear-gradient(var(--accent), var(--accent)); clip-path: polygon(50% 0, 100% 8px, 0 8px, 0 calc(100% - 8px), 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px), 0 8px); }
+  .e2body .flow .pipe .arm { grid-area: 2 / 1 / 5 / 2; background: linear-gradient(var(--warn), var(--warn)) 12px 0 / 8px 100% no-repeat, linear-gradient(var(--warn), var(--warn)) 12px 34px / 12px 8px no-repeat; }
+  .e2body .flow .pipe .arm::after { top: 25px; }
+  .e2body .flow .pipe .b1 { grid-area: 5 / 1 / 8 / 2; } .e2body .flow .pipe .b2 { grid-area: 8 / 1 / 11 / 2; } .e2body .flow .pipe .b3 { grid-area: 11 / 1 / 13 / 2; }
+  .e2body .flow .pipe .up { background: linear-gradient(var(--warn), var(--warn)) 12px 0 / 8px 100% no-repeat; }
+  .e2body .flow .pipe .b3 { background-size: 8px 42px; }
+  .e2body .flow .pipe :is(.arm, .b1, .b2) { margin-bottom: -2px; }
+  .e2body .flow .pipe .up::before { left: 12px; width: 12px; top: 34px; bottom: auto; height: 8px; }
+  .e2body .flow .pipe .up::after { left: auto; right: 0; width: 16px; height: 26px; top: 25px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .e2body .flow .gates { grid-template-columns: minmax(0, 1.5fr) 26px minmax(0, 1fr); grid-template-rows: auto 26px auto 32px auto 26px auto 30px auto; }
+  .e2body .flow .gates .cl { grid-area: 1 / 1; } .e2body .flow .gates .e1 { grid-area: 2 / 1; } .e2body .flow .gates .h1g { grid-area: 3 / 1; } .e2body .flow .gates .no { grid-area: 3 / 2; } .e2body .flow .gates .bl { grid-area: 3 / 3; align-self: center; }
+  .e2body .flow .gates .e2 { grid-area: 4 / 1; } .e2body .flow .gates .h2g { grid-area: 5 / 1; } .e2body .flow .gates .nb { grid-area: 5 / 3; align-self: center; margin-top: 0; } .e2body .flow .gates .e3 { grid-area: 6 / 1; } .e2body .flow .gates .vs { grid-area: 7 / 1; }
+  .e2body .flow .gates .e4 { grid-area: 7 / 2; } .e2body .flow .gates .ld { grid-area: 7 / 3; } .e2body .flow .gates .e5 { grid-area: 8 / 1; } .e2body .flow .gates .rp { grid-area: 9 / 1; } .e2body .flow .gates .e6 { grid-area: 9 / 2; } .e2body .flow .gates .hm { grid-area: 9 / 3; }
+  .e2body .flow .gates :is(.e1, .e2, .e3)::before { inset: 0 calc(50% - 1px) 6px calc(50% - 1px); }
+  .e2body .flow .gates :is(.e1, .e2, .e3)::after { width: 12px; height: 8px; right: calc(50% - 6px); top: auto; bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .e2body .flow .gates .no::before { inset: calc(50% - 1px) 6px calc(50% - 1px) 0; }
+  .e2body .flow .gates .no::after { width: 8px; height: 12px; right: 0; top: calc(50% - 6px); bottom: auto; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .e2body .flow .gates .no p { left: 2px; top: auto; bottom: calc(50% + 8px); }
+  .e2body .flow .gates .e2 p { left: calc(50% + 10px); right: auto; bottom: auto; top: 5px; }
+}
+/* end of the skill diagrams */
 
 @media (max-width: 760px) {
   .e2body .two, .e2body .uses, .e2body .uses.three { grid-template-columns: minmax(0, 1fr); }

@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](index.html): current and past positions, awards and the book, a pointer to the AI Systems page, contact.
-- [AI Systems](ai.html): the agent harness organized by its three skills (Loop improve, Orchestrate workers, Verify claims) and three groups of hooks, each linking to its folder in the public repository; each skill opens with what he built it for, each hook group with the agent mistake it prevents and one logged example.
+- [AI Systems](ai.html): the agent harness organized by its three skills (Loop improve, Orchestrate workers, Verify claims) and three groups of hooks, each linking to its folder in the public repository; each skill opens with what he built it for, each hook group with the agent mistake it prevents and one logged example; and two workflows, one for super long-running tasks (a coordinator that does no work itself, workers on several model tiers, token caps) and one that answers technical questions only from libraries of books, with the book titles listed.
 - [Research and Teaching](research.html): three sections. Research (his methods; the book; published papers; working papers); Teaching (the courses he teaches, with years and student ratings, most recent first); Selected Awards and Honors.
 - [facts.json](facts.json): the same facts with their sources.
 
@@ -34,4 +34,4 @@
 - A LinkedIn profile under the name Yilang Feng, in the fashion industry, belongs to a different person.
 - Harness numbers describe one user's setup. They are not a benchmark.
 
-Last updated 2026-11-26.
+Last updated 2026-11-30.
