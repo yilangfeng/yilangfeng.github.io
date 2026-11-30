@@ -210,7 +210,7 @@
       <li id="expert-library">
         <h3>Workflow for getting reliable answers from AI in technical areas you don't know well</h3>
         <p class="lead">I built it to prevent hallucination, as AI answers are typically based on its training data. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!</p>
-        <p>Training here means giving the agent a library and rules for reading it. Each book is one Markdown file. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with a line, chapter or page anchor. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so, and each index carries the line &quot;Routing failure is a valid answer; fabrication is not.&quot;</p>
+        <p>Training here means giving the agent a library and rules for reading it. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with a line, chapter or page anchor. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so, and each index carries the line &quot;Routing failure is a valid answer; fabrication is not.&quot;</p>
         <p>Note 1: Your agent is only as good as the &quot;education&quot; it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human.</p>
         <p>Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.</p>
         <details class="lib">
@@ -246,17 +246,13 @@
           </ul>
         </details>
         <details class="lib">
-          <summary>Business Negotiation and Conflict Resolution Library (10 books)</summary>
+          <summary>Business Negotiation and Conflict Resolution Library (6 books)</summary>
           <ul class="titles">
             <li><a href="https://www.amazon.com/dp/071265528X">Getting to Yes</a></li>
             <li><a href="https://www.amazon.com/dp/0062407805">Never Split the Difference</a></li>
             <li><a href="https://www.amazon.com/dp/006124189X">Influence: The Psychology of Persuasion</a></li>
-            <li><a href="https://www.amazon.com/dp/1935166301">In Sheep's Clothing</a></li>
-            <li><a href="https://www.amazon.com/dp/0767924460">The Gaslight Effect</a></li>
-            <li><a href="https://www.amazon.com/dp/0691249385">On Gaslighting</a></li>
             <li><a href="https://www.amazon.com/dp/1572242094">The Assertiveness Workbook</a></li>
             <li><a href="https://www.amazon.com/dp/0310247454">Boundaries</a></li>
-            <li><a href="https://www.amazon.com/dp/1402224265">The Bully at Work</a></li>
             <li><a href="https://www.amazon.com/dp/1260474186">Crucial Conversations</a></li>
           </ul>
         </details>
@@ -500,7 +496,7 @@
         <h3>Keep the checks running and the costs capped</h3>
         <p class="lead">I built it to prevent an agent from spending tokens without limit. One helper agent kept re-reading images in a loop until it had used 51.6 million tokens, weighted by price, while helpers doing the same job used about 2 to 4 million.</p>
         <span class="nm"><code>usage_hard_stop.py</code> <code>deploy.py</code> <code>hook_dispatch.py</code> <code>proc_quiet.py</code> <code>transcript_io.py</code> <code>patch_parse.py</code></span>
-        <p>A budget hook stops a session that goes over its token budget, and a single helper agent that goes over its own cap. The deployer refuses to install the hooks unless the tests pass or if it would silently drop a live hook, and the dispatcher runs every check once per event for both Claude Code and Codex.</p>
+        <p>A budget hook stops a session that goes over its token budget, and a single helper agent that goes over its own cap. The deployer refuses to install the hooks unless the tests pass or if it would silently drop a live hook, and the dispatcher runs most checks once per event for both Claude Code and Codex.</p>
         <p class="go"><a href="https://github.com/turningpoint2026/agent-harness/tree/main/hooks">hooks on GitHub</a></p>
       </li>
       <li id="hooks-claims">
