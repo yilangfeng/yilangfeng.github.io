@@ -1,2 +1,10 @@
+# Search crawlers may read the pages so that they see the noindex tag in each one.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+Disallow: /facts.json
+Disallow: /llms.txt
+Disallow: /img/
+
 User-agent: *
 Disallow: /
