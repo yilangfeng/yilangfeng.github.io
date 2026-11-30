@@ -5,9 +5,9 @@
 ## Pages
 
 - [Home](index.html): current and past positions, awards and the book, a pointer to the AI Systems page, contact.
-- [AI Systems](ai.html): the agent harness organized by its three skills (Loop improve, Orchestrate workers, Verify claims) and three groups of hooks, each linking to its folder in the public repository; each skill opens with what he built it for, each hook group with the agent mistake it prevents and one logged example; and two workflows, one for super long-running tasks (a coordinator that does no work itself, workers on several model tiers, token caps) and one that answers technical questions only from libraries of books, with the book titles listed.
+- [AI Systems](ai.html): two workflows, one for super long-running tasks (a coordinator that does no work itself, workers on several model tiers, token caps) and one that answers technical questions only from his libraries, with the titles listed; then the agent harness: three skills (Loop improve, Orchestrate workers, Verify claims), each opening with what he built it for, and three groups of hooks, each opening with the agent mistake it prevents and one logged example, all linked to the public repository.
 - [Research and Teaching](research.html): three sections. Research (his methods; the book; published papers; working papers); Teaching (the courses he teaches, with years and student ratings, most recent first); Selected Awards and Honors.
-- [facts.json](facts.json): the same facts with their sources.
+- [facts.json](facts.json): the same facts in JSON.
 
 ## Facts
 

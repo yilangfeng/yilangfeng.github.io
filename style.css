@@ -1,4 +1,3 @@
-/* F_site: E1 header, sidebar, tabs, footer, fonts and colors on every page; E2 body components on the inner pages (scoped to .e2body). No build step. */
 :root {
   --bg: #ffffff;
   --fg: #111111;
@@ -16,8 +15,7 @@
   --faint: #8a8a8a;
   --warn: #8a3b1e;
   --shadow: rgba(0, 0, 0, 0.06);
-  /* E2 token names, mapped onto E1's palette */
-  --paper: var(--bg);
+    --paper: var(--bg);
   --ink: var(--fg);
   --rule: var(--line);
   color-scheme: light;
@@ -78,7 +76,6 @@ a:hover, a:focus-visible { background: var(--hover-bg); color: var(--hover-fg); 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 8px; padding: 4px 8px; z-index: 2; }
 
-/* layout */
 .page {
   max-width: 1040px;
   margin: 0 auto;
@@ -109,14 +106,12 @@ a:hover, a:focus-visible { background: var(--hover-bg); color: var(--hover-fg); 
 .portrait figcaption { margin-top: 4px; max-width: 200px; }
 .contact { list-style: none; margin: 0; padding: 0; font-size: 0.92rem; line-height: 1.7; }
 
-/* tabs */
 .tabs { margin: 6px 0 26px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .tabs a { text-decoration: none; color: var(--mute); }
 .tabs a:hover, .tabs a:focus-visible { color: var(--hover-fg); }
 .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 
-/* text */
 main p { margin: 0 0 10px; max-width: 42em; }
 .intro { margin-bottom: 22px; }
 h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 10px; }
@@ -139,7 +134,6 @@ blockquote { margin: 8px 0 12px; padding-left: 14px; border-left: 2px solid var(
 .cv dt { color: var(--mute); }
 .cv dd { margin: 0; }
 
-/* visible placeholders for Yilang's decisions */
 .gap {
   display: inline-block;
   font: 0.78rem/1.35 ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -169,7 +163,6 @@ footer button {
   cursor: pointer;
 }
 
-/* phone: stack, Naijia's page does not */
 @media (max-width: 720px) {
   .page { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 16px; }
   .side .name { font-size: 1.6rem; margin-bottom: 12px; }
@@ -184,7 +177,6 @@ footer button {
   .cv dd { margin-bottom: 6px; }
 }
 
-/* ===== E2 inner-page components, scoped to .e2body (from E2_naijia_evidence/style.css) ===== */
 .e2body .sc, .e2body .kicker, .e2body h2.rule, .e2body h3.rule, .e2body .label, .e2body .meta-sc {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.07em;
@@ -298,7 +290,6 @@ footer button {
 .e2body .courses td.code { white-space: nowrap; color: var(--mute); }
 .e2body .courses td.code.wrap { white-space: normal; width: 9.5em; }
 .e2body .section-note { margin: -6px 0 16px; }
-/* Round 14: three top-level groups on research.html (Research, Teaching, Selected Awards and Honors); the ruled small-caps headings inside are one level down (h3.rule) */
 .e2body section.group { padding-block: 34px 6px; }
 .e2body section.group + section.group { padding-top: 46px; }
 .e2body section.group:last-of-type { padding-bottom: 40px; }
@@ -313,14 +304,12 @@ footer button {
 .e2body dl.cv dd { margin: 0; }
 .e2body dl.cv dd span { color: var(--mute); }
 
-/* fit E2's inner-page layout into E1's main column (about 700px at desktop) */
 .e2body .page-head { padding-block: 0 4px; }
 .e2body .page-head h1 { font-size: clamp(1.7rem, 3vw, 2.15rem); }
 .e2body section.part { padding-block: 26px 4px; }
 .e2body section.part:last-of-type { padding-bottom: 32px; }
 .e2body .uses.three { grid-template-columns: minmax(0, 1fr); }
 .e2body .uses.three li { padding-bottom: 10px; }
-/* Round 17: Selected Workflows on ai.html (book lists in collapsed details) */
 .e2body .uses details.lib { margin-top: 6px; }
 .e2body .uses p + details.lib { margin-top: 12px; }
 .e2body .uses details.lib summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
@@ -328,7 +317,6 @@ footer button {
 .e2body .uses ul.titles { list-style: none; margin: 4px 0 8px; padding-left: 1.1em; columns: 2; column-gap: 28px; font-size: 0.92rem; line-height: 1.35; }
 .e2body .uses ul.titles li { border-top: 0; padding: 1px 0 2px; break-inside: avoid; }
 @media (max-width: 760px) { .e2body .uses ul.titles { columns: 1; } }
-/* Round 17: diagram in li#long-running (every label is a p, so the editor can change it; arrows are CSS) */
 .e2body .flow { container-type: inline-size; margin: 16px 0 10px; font-size: 0.9rem; line-height: 1.3; text-align: center; }
 .e2body .flow p { margin: 0; max-width: none; }
 .e2body .flow .n, .e2body .flow .t { font-weight: 600; }
@@ -340,7 +328,6 @@ footer button {
 .e2body .flow .updown { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; color: var(--mute); }
 .e2body .flow .updown p:first-child { text-align: right; }
 .e2body .flow .updown p:last-child { text-align: left; }
-/* arrows: the line is a background stripe, the heads are border triangles; color follows --accent */
 .e2body .flow .ar { position: relative; flex: 0 0 22px; align-self: center; height: 12px; background: linear-gradient(var(--accent), var(--accent)) left center / calc(100% - 6px) 2px no-repeat; }
 .e2body .flow .ar::after { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 6px 0 6px 8px; border-color: transparent transparent transparent var(--accent); }
 .e2body .flow .ar.v { height: 40px; width: 12px; margin-inline: auto; background: linear-gradient(var(--accent), var(--accent)) center top / 2px calc(100% - 6px) no-repeat; }
@@ -385,7 +372,6 @@ footer button {
   .e2body .flow .zoom { border-left: 0; height: 8px; }
   .e2body .flow .three-caps { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
-/* Round 17: verification loop in the same diagram */
 .e2body .flow .feed { position: relative; height: 34px; }
 .e2body .flow .feed p { position: absolute; left: calc(50% + 12px); top: 8px; color: var(--mute); }
 .e2body .flow .feed .k { position: absolute; inset: 0; z-index: 1; }
@@ -403,7 +389,6 @@ footer button {
 .e2body .flow .u1 { grid-area: 2 / 1; } .e2body .flow .d2 { grid-area: 2 / 3; } .e2body .flow .d4 { grid-area: 2 / 7; } .e2body .flow .u5 { grid-area: 2 / 9; }
 .e2body .flow .ret { grid-area: 3 / 1 / 4 / 3; } .e2body .flow .w2 { grid-area: 3 / 3; } .e2body .flow .w3 { grid-area: 3 / 5; }
 .e2body .flow .w4 { grid-area: 3 / 7; } .e2body .flow .a5 { grid-area: 3 / 8; } .e2body .flow .w5 { grid-area: 3 / 9; }
-/* arrow cells: --l is the line box, --h the head; right by default */
 .e2body .flow .k { position: relative; --c: var(--accent); }
 .e2body .flow .d2, .e2body .flow .d4, .e2body .flow .u1, .e2body .flow .ret, .e2body .flow .a5, .e2body .flow .u5 { --c: var(--warn); }
 .e2body .flow .k::before, .e2body .flow .k::after, .e2body .flow .ret::before, .e2body .flow .ret::after { content: ""; position: absolute; }
@@ -451,20 +436,16 @@ footer button {
   .e2body .flow .a4 p { left: calc(50% + 10px); right: auto; bottom: auto; top: 6px; }
   .e2body .flow .rgrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
-/* end of the diagram */
-/* Round 17: diagrams in li#loop-improve (.ring), li#orchestrate-workers (.strip, .pipe) and li#verify-claims (.gates); .flow, .bx, .k, .ar, .doc as above */
 .e2body .flow :is(.ring, .pipe, .gates) { display: grid; font-size: 0.97em; line-height: 1.27; }
 .e2body .flow :is(.ring, .pipe, .gates) p, .e2body .flow .rule1 { text-wrap: balance; }
 .e2body .flow :is(.ring, .pipe, .gates) > .bx { padding: 8px; display: flex; flex-direction: column; justify-content: center; }
 .e2body .flow :is(.ring, .pipe, .gates) > .doc { align-self: center; padding: 12px 4px 10px; }
 .e2body .flow :is(.ring, .pipe, .gates) > .hm { border: 2px solid var(--warn); }
 .e2body .flow :is(.ring, .pipe, .gates) > .hm .n { color: var(--warn); }
-/* left and up arrows, next to .k (right) and .kd (down) */
 .e2body .flow .kl::before { inset: calc(50% - 1px) 0 calc(50% - 1px) 6px; }
 .e2body .flow .kl::after { right: auto; left: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 .e2body .flow .ku::before { inset: 6px calc(50% - 1px) 0 calc(50% - 1px); }
 .e2body .flow .ku::after { width: 12px; height: 8px; right: calc(50% - 6px); top: 0; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
-/* round loop */
 .e2body .flow .ring { padding: 0 9px 9px 0; grid-template-columns: minmax(0, 0.88fr) 30px minmax(0, 1.1fr) 38px minmax(0, 1fr) 38px minmax(0, 1.1fr); grid-template-rows: auto 26px auto 26px auto; }
 .e2body .flow .ring .tk { grid-area: 1 / 1; } .e2body .flow .ring .p1 { grid-area: 1 / 2; } .e2body .flow .ring .rv { grid-area: 1 / 3; }
 .e2body .flow .ring .p2 { grid-area: 1 / 4; } .e2body .flow .ring .jd { grid-area: 1 / 5; } .e2body .flow .ring .p3 { grid-area: 1 / 6; } .e2body .flow .ring .db { grid-area: 1 / 7; }
@@ -487,7 +468,6 @@ footer button {
 .e2body .flow .ring .ix { position: relative; }
 .e2body .flow .ring .ix::before { content: ""; position: absolute; left: 6px; width: 28%; top: calc((100% - 26px) / 2 - 1px); bottom: 0; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); border-top-right-radius: 6px; }
 .e2body .flow .ring .ix::after { content: ""; position: absolute; left: 0; width: 8px; height: 12px; top: calc((100% - 26px) / 2 - 6px); background: var(--accent); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
-/* staged pipeline; the filled human block and its thick arms come first, the rest is thin */
 .e2body .flow .strip { display: flex; align-items: center; }
 .e2body .flow .chev { flex: 1 1 0; padding: 7px 16px; background: var(--accent-soft); color: var(--mute); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
 .e2body .flow .chev:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
@@ -517,7 +497,6 @@ footer button {
 .e2body .flow .pipe .up::before { content: ""; position: absolute; left: calc(50% - 4px); width: 8px; top: 14px; bottom: 8px; background: var(--warn); }
 .e2body .flow .pipe .up::after { content: ""; position: absolute; left: calc(50% - 13px); width: 26px; height: 16px; top: 0; background: var(--warn); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
 .e2body .flow .rule1 { margin-top: 10px; color: var(--mute); }
-/* two gates */
 .e2body .flow .gates { grid-template-columns: minmax(0, 0.7fr) 24px minmax(0, 1.05fr) 40px minmax(0, 1.3fr) 24px minmax(0, 0.9fr) 28px minmax(0, 0.72fr); grid-template-rows: auto 28px auto; }
 .e2body .flow .gates .cl { grid-area: 1 / 1; align-self: center; padding-block: 12px; } .e2body .flow .gates .e1 { grid-area: 1 / 2; } .e2body .flow .gates .h1g { grid-area: 1 / 3; } .e2body .flow .gates .e2 { grid-area: 1 / 4; }
 .e2body .flow .gates .h2g { grid-area: 1 / 5; } .e2body .flow .gates .e3 { grid-area: 1 / 6; } .e2body .flow .gates .vs { grid-area: 1 / 7; } .e2body .flow .gates .e4 { grid-area: 1 / 8; } .e2body .flow .gates .ld { grid-area: 1 / 9; }
@@ -589,7 +568,6 @@ footer button {
   .e2body .flow .gates .no p { left: 2px; top: auto; bottom: calc(50% + 8px); }
   .e2body .flow .gates .e2 p { left: calc(50% + 10px); right: auto; bottom: auto; top: 5px; }
 }
-/* end of the skill diagrams */
 
 @media (max-width: 760px) {
   .e2body .two, .e2body .uses, .e2body .uses.three { grid-template-columns: minmax(0, 1fr); }
@@ -614,3 +592,4 @@ footer button {
   .e2body dl.cv dt { margin-top: 10px; }
   .e2body .bar-row { grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; }
 }
+@media (max-width: 340px) { .e2body .flow .doc.ld { max-width: 108px; padding-inline: 6px; } }

@@ -60,14 +60,14 @@
         "title": "Workflow for super long-running tasks",
         "name": "long-running",
         "lead": "I built it for processing a large collection of long-form video, a job that hits two limits. An agent's context window runs out long before the job does, and my subscriptions' usage limits are often reached along the way.",
-        "body": "The page shows this as a diagram. Me (human): I set the caps, approve any raise and get progress reports. Coordinator (agent): assigns work, rules on questions and restarts workers, and never does the work. Worker agents relay, against the context window limit: each worker stops near its limit and leaves a handoff file, and a fresh worker rechecks it and continues. Inside each worker, open-weight models on my workstation make transcripts (Whisper), read on-screen text (Qwen3-VL 30B) and write first drafts (Qwen3-Coder 30B); scripts check the drafts at no token cost; frontier models view frames at full resolution, code segments and events with quotes and frames, and rule on what the scripts flag. Drafts count only after that. Verification loop, against errors and endless rework: scripts run first; in a blind audit, a fresh frontier model recodes a random 20% of segments, and errors go to one fix round, after which the scripts run again; in one independent check, another fresh model, which never sees the coder's reasoning or drafts, describes each cited image before it reads the notes. Any blocking error (a false claim, a broken source, an undone fix; one is enough) gets one repair that withdraws or narrows the claim, then the scripts again, with no second review. Leftovers are recorded as stated limits. Rules against endless loops: one fix round, one check, one repair; no review of a review (after six days of reviews with nothing accepted); 60 images per helper with a note saved after each, and never reopen a noted image (after a helper looped on images with nothing written). Caps, against usage limits and endless loops (your mileage may vary quite a bit from mine): 25 million tokens per session and 8 million per helper, weighted by price. At the subscription line I set, workers hand off and stop until I say go."
+        "body": "The page shows this as a diagram. Me (human): I set caps, approve any raise and get progress reports. Coordinator (agent): assigns work, rules on questions and restarts workers, and never does the work. Worker agents relay, against the context window limit: each worker stops near its limit and leaves a handoff file, and a fresh worker rechecks it and continues. Inside each worker, open-weight models on my workstation make transcripts (Whisper), read on-screen text (Qwen3-VL 30B) and write first drafts (Qwen3-Coder 30B); scripts check the drafts at no token cost; frontier models view frames at full resolution, code segments and events with quotes and frames, and rule on what the scripts flag. Drafts count only after that. Verification loop, against errors and endless rework: scripts run first; in a blind audit, a fresh frontier model recodes a random 20% of segments, and errors go to one fix round, after which the scripts run again; in one independent check, another fresh model, which never sees the coder's reasoning or drafts, describes each cited image before it reads the notes. Any blocking error (a false claim, a broken source, an undone fix; one is enough) gets one repair that withdraws or narrows the claim, then the scripts again, with no second review. Leftovers are recorded as stated limits. Rules against endless loops: one fix round, one check, one repair; no review of a review (added after six days of reviews with nothing accepted); 60 images per helper with a note saved after each, and never reopen a noted image (added after a helper looped on images with nothing written). Caps, against usage limits and endless loops (your mileage may vary quite a bit from mine): 25 million tokens per session and 8 million per helper, weighted by price. At the subscription cap I set, workers hand off and stop until I say go."
       },
       {
         "section": "Selected Workflows",
         "title": "Workflow for getting reliable answers from AI in technical areas you don't know well",
         "name": "expert-library",
         "lead": "I built it to prevent hallucination, as AI answers are typically based on its training data. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!",
-        "body": "Training here means giving the agent a library and rules for reading it. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with a line, chapter or page anchor. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so, and each index carries the line \"Routing failure is a valid answer; fabrication is not.\" Note 1: Your agent is only as good as the \"education\" it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human. Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.",
+        "body": "Training here means giving the agent a library and rules for reading it. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with its line, chapter or page. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so. Note 1: Your agent is only as good as the \"education\" it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human. Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.",
         "libraries": [
           {
             "library": "Personal Finance, Investment, and Career Development Library",
@@ -169,7 +169,7 @@
         "title": "Orchestrate workers",
         "name": "orchestrate-workers",
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/skills/orchestrate-workers",
-        "body": "The page shows two levels of control. I see the whole job's progress at the coordinator session, which plans the job, audits every output and tracks each worker in the index. I also step in to any worker directly and read its full transcript, since each worker runs in its own Claude Code or Codex window. Each worker reads one instruction file and writes one output file. The job runs in stages, such as data gathering, cleaning and analysis, with my review between stages. Every handoff is a file on disk, so each step can be traced and rerun. I step in to any worker directly and read its full transcript, across Claude Code and Codex in one job. This is not feasible with the default agent teams in either one.",
+        "body": "The page shows two levels of control. I see the whole job's progress at the coordinator session, which plans the job, audits every output and tracks each worker. I also step in to any worker directly, since each runs in its own Claude Code or Codex window. Each worker reads one instruction file and writes one output file. The job runs in stages, such as data gathering, cleaning and analysis, with my review between stages. Every handoff is a file on disk, so each step can be traced and rerun. I step in to any worker directly and read its full transcript, across Claude Code and Codex in one job. This is not feasible with the default agent teams in either one.",
         "lead": "I built it for large jobs with connected stages, such as data gathering, cleaning and analysis, where each stage needs its own context and I review its output before the next begins."
       },
       {
@@ -177,7 +177,7 @@
         "title": "Verify claims",
         "name": "verify-claims",
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/skills/verify-claims",
-        "body": "The page shows two gates for a claim in a report. At gate 1 a hook checks deterministically whether the claim names a source, and blocks it if not. At gate 2 read-only subagents, given the claim and never the report's conclusion, try to refute it and quote the line that decides it. The verdict is verified, unsupported, contradicted or unverifiable, and every verdict goes into a claims ledger. A claim that is not verified gets a proposed repair (cut, hedge or relabel), and I decide. One agent put a person on a report's byline who was not an author; another wrote that a count was \"verified from the CSV\" when it came from a README and was 166 too high.",
+        "body": "The page shows two gates for a claim in a report. At gate 1 a hook checks deterministically whether the claim names a source, and blocks it if not. At gate 2 read-only subagents, given the claim and never the report's conclusion, try to refute it and quote the line that decides it. The verdict is verified, unsupported, contradicted or unverifiable, and every verdict goes into a claims ledger. A claim that is not verified gets a proposed repair (cut, hedge or relabel), and I decide. One agent put someone who was not an author on a report's byline; another wrote that a count was \"verified from the CSV\" when it came from a README and was 166 too high.",
         "lead": "I built it for descriptive reports that draw on many sources, such as literature reviews and working documents for coauthors, where one agent cannot keep every article and book in view and each claim must be checked against its source."
       },
       {
@@ -186,10 +186,7 @@
         "files": [
           "usage_hard_stop.py",
           "deploy.py",
-          "hook_dispatch.py",
-          "proc_quiet.py",
-          "transcript_io.py",
-          "patch_parse.py"
+          "hook_dispatch.py"
         ],
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/hooks",
         "lead": "I built it to prevent an agent from spending tokens without limit. One helper agent kept re-reading images in a loop until it had used 51.6 million tokens, weighted by price, while helpers doing the same job used about 2 to 4 million.",
@@ -201,8 +198,7 @@
         "files": [
           "claims_ledger_gate.py",
           "synthesis_coverage_guard.py",
-          "read_ledger.py",
-          "coverage_bypass_listener.py"
+          "read_ledger.py"
         ],
         "repo": "https://github.com/turningpoint2026/agent-harness/tree/main/hooks",
         "lead": "I built it to prevent an agent from reporting what it has not checked. A results report was once written from about 6 of about 20 findings documents and silently left out a whole branch of the analysis.",
@@ -214,7 +210,6 @@
         "files": [
           "session_mode.py",
           "discuss_mode_gate.py",
-          "correction_families.py",
           "turn_end_gate.py",
           "reply_frame_gate.py"
         ],
@@ -363,7 +358,7 @@
       },
       {
         "code": "BADM 582",
-        "title": "Multinational Management (masters)",
+        "title": "Multinational Management (master's)",
         "rating": 4.85,
         "note": "excellence list",
         "years": "2021",
