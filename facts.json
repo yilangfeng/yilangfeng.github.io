@@ -66,12 +66,12 @@
         "section": "Selected Workflows",
         "title": "Workflow for getting reliable answers from AI in technical areas you don't know well",
         "name": "expert-library",
-        "lead": "I built it to prevent hallucination, as AI answers are typically based on its training data. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!",
-        "body": "Training here means giving the agent a library and rules for reading it. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book and quote it word for word with its line, chapter or page. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so. Note 1: Your agent is only as good as the \"education\" it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human. Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.",
+        "lead": "I built it to prevent hallucination that is hard for you to detect. Don't ask AI technical questions before you train it to be an actual expert in that technical field!!!",
+        "body": "Training here means giving the agent a library and rules for reading it, and having it derive responses within that learned context. A read-first index sends a question to the candidate books and is never itself a source. The agent must open the book (all in MD, not PDF) and quote it word for word with its line, chapter or page. Concept articles set passages from several books side by side and keep real disagreements visible. When no book covers the question, the agent must say so. Note 1: Your agent is only as good as the \"education\" it receives, so constantly revise the library content. In my experience, as of December 2026, AI is still quite bad at locating which books or other information sources are indeed high quality educational materials, so that decision still needs to be made by a human. Note 2: My libraries are NOT for my academic research, since I am already an expert there and can easily tell when AI is hallucinating. They are for areas where I need reliable answers but I cannot judge them accurately and quickly.",
         "libraries": [
           {
             "library": "Personal Finance, Investment, and Career Development Library",
-            "note": "I find it very good at requests like \"Look at the Fed press release and the US-Iran negotiation timetable for the next two months, propose several options trading strategies, and explain, with exact calculations, why each one fits my current portfolio.\"",
+            "note": "I use it for requests like \"Look at the Fed press release and the US-Iran negotiation timetable for next month, propose several options trading strategies from the library, and explain, with exact calculations, why each one fits my current portfolio and annual objectives.\"",
             "books": [
               "Just Keep Buying",
               "The Simple Path to Wealth",
@@ -106,7 +106,7 @@
           },
           {
             "library": "Business Negotiation and Conflict Resolution Library",
-            "note": "I find it very good at requests like \"Look at the records of my F-150, the existing offers, and the market conditions, and derive the main points I should take to this test drive with a potential buyer.\"",
+            "note": "I use it for requests like \"Look at all records of my F-150, the quotes from KBB and Carvana, and current market trends. I have a test drive with a potential buyer. Make a list of common questions they may ask and my best answers, based on the principles from the library.\"",
             "books": [
               "Getting to Yes",
               "Never Split the Difference",
@@ -118,6 +118,7 @@
           },
           {
             "library": "Health and Athletic Training Library",
+            "note": "I used to swim competitively and now practice boxing, MMA, and archery. This library helps me dial in my diet and body condition for optimal performance and injury prevention.",
             "books": [
               "Burn",
               "Why We Get Fat",
@@ -144,7 +145,8 @@
             ]
           },
           {
-            "library": "Wilderness Survival Skills with Primitive Tools Library",
+            "library": "Wilderness Survival with Primitive Tools Library",
+            "note": "I actively train for long-term wilderness survival with no food and no modern tools. This library helps me learn skills like fishing without hook and lure, and winter camping without tent or sleeping bag.",
             "books": [
               "Thrive: Long-Term Wilderness Survival Guide",
               "SAS Survival Handbook",
