@@ -7,7 +7,7 @@
     "home_paragraphs": [
       "I am an Assistant Professor at the Gies College of Business at the University of Illinois. Previously, I was an An Wang Postdoctoral Fellow at Harvard University. I hold a PhD in Political Science and an MA in Statistics from the University of Michigan.",
       "Illinois students have repeatedly placed me on the List of Teachers Ranked as Excellent, and my research has won several awards at leading academic conferences. My latest book, Patriotism Inc: Nationalist Entrepreneurs of America and the Self-Defeating Loop of Globalization, is forthcoming from Cambridge University Press in 2027. Details are on the Research and Teaching page.",
-      "In my work, I build, and constantly rebuild, systems that make my AI workflows more reliable (e.g., kill hallucinations), scalable (e.g., reusable and self-improving workflows), and economical (esp. for long-running tasks). Some of my systems are useful beyond my own projects, and I list those for sale. The AI Systems page describes what I built and why."
+      "In my work, I build, and constantly rebuild, systems that make my AI workflows more reliable (e.g., kill hallucinations), scalable (e.g., reusable and self-improving), and economical (esp. for long-running tasks). Some of my systems are useful beyond my own projects, and I list those for sale. The AI Systems page describes what I built and why."
     ],
     "photo": "img/gies/yilang-feng_gies.jpg",
     "photo_src": "Faculty photo from the Gies College of Business profile (https://giesbusiness.illinois.edu/profile/yilang-feng)."
@@ -71,6 +71,7 @@
         "libraries": [
           {
             "library": "Personal Finance, Investment, and Career Development Library",
+            "note": "I find it very good at requests like \"Look at the Fed press release and the US-Iran negotiation timetable for the next two months, propose several options trading strategies, and explain, with exact calculations, why each one fits my current portfolio.\"",
             "books": [
               "Just Keep Buying",
               "The Simple Path to Wealth",
@@ -223,7 +224,7 @@
     "book": {
       "title": "Patriotism Inc: Nationalist Entrepreneurs of America and the Self-Defeating Loop of Globalization",
       "status": "Forthcoming from Cambridge University Press, to be published in 2027.",
-      "publisher_note": "Cambridge University Press is the oldest and most prestigious publishing house in the world.",
+      "publisher_note": "CUP is the oldest and most prestigious publishing house in the world.",
       "publisher_note_url": "https://www.cambridge.org/our-story/timeline"
     },
     "other_awards": [
@@ -257,7 +258,7 @@
         "items": [
           {
             "year": 2026,
-            "authors": "Takeda and Feng",
+            "authors": "Yusaku Takeda and Yilang Feng",
             "title": "Navigating the Business Risks of Changing Pro-America Sentiment",
             "venue": "Harvard Business Review: Research, July 2, 2026",
             "url": "https://hbr.org/2026/07/research-navigating-the-business-risks-of-changing-pro-america-sentiment",
@@ -268,12 +269,12 @@
           },
           {
             "status": "Under review",
-            "authors": "Feng and Takeda",
+            "authors": "Yilang Feng and Yusaku Takeda",
             "title": "Entrepreneurial Nationalism in Response to Globalization: Grassroots Mobilization, Political Convergence, and Ideological Drift in the Buy American Movement, 2000-2023"
           },
           {
             "status": "Under review",
-            "authors": "Feng (sole author)",
+            "authors": "Yilang Feng",
             "title": "The Paradox of Entrepreneurial Nationalism"
           }
         ]
@@ -284,18 +285,18 @@
         "items": [
           {
             "status": "Revise and resubmit, Strategic Management Journal",
-            "authors": "Feng and Siegel",
+            "authors": "Yilang Feng and Jordan Siegel",
             "title": "Strategic Argumentation for Nonmarket Strategy Success: Theory and Evidence from the U.S.-China Trade War",
             "note": "Nominated, CEIBS Best Paper Award and Best Paper in International Business and Policy, AOM 2024"
           },
           {
             "status": "Under review",
-            "authors": "Feng, Ma and Siegel",
+            "authors": "Yilang Feng, Hyewon Ma and Jordan Siegel",
             "title": "Global Business Strategy Carries the Partisan Flags: A Political Theory of U.S. Multinational Firms with Evidence from China and Russia"
           },
           {
             "year": 2018,
-            "authors": "Osgood and Feng",
+            "authors": "Iain Osgood and Yilang Feng",
             "title": "Intellectual Property Provisions and Support for US Trade Agreements",
             "venue": "Review of International Organizations 13(3): 421-455",
             "url": "https://ideas.repec.org/a/spr/revint/v13y2018i3d10.1007_s11558-017-9279-y.html"
@@ -308,7 +309,7 @@
         "items": [
           {
             "year": 2022,
-            "authors": "Feng (sole author)",
+            "authors": "Yilang Feng",
             "title": "A Bayesian Measurement of Political Connection and Entrepreneur Preference on Trade and Competition",
             "venue": "Political Studies Review 20(1): 118-147",
             "note": "Finalist, Research Methods Best Paper, AIB 2018",
@@ -316,7 +317,7 @@
           },
           {
             "year": 2021,
-            "authors": "Feng, Kerner and Sumner",
+            "authors": "Yilang Feng, Andrew Kerner and Jane L. Sumner",
             "title": "Quitting Globalization: Trade-Related Job Losses, Nationalism, and Resistance to Foreign FDI in the United States",
             "venue": "Political Science Research and Methods 9(2): 292-311",
             "url": "https://doi.org/10.1017/psrm.2019.30",
@@ -365,14 +366,14 @@
         "terms": "Fall 2021"
       },
       {
-        "code": "Shanghai Jiao Tong University Summer School",
+        "code": "Shanghai Jiao Tong University",
         "title": "Data Analysis for Social Sciences with R (graduate)",
-        "terms": "Summers 2017 and 2018",
+        "terms": "Summer 2017 and Summer 2018",
         "description": "Main instructor; over 250 graduate students; master-level theoretical statistics (Casella and Berger) and data science in R",
         "rating": 4.8,
         "rating_note": "Overall Teacher Evaluation, Summer 2018, average on a 1-5 scale (1 Extremely Bad, 5 Extremely Good); no summary score for Summer 2017. A different form from the Illinois ratings.",
         "institution": "Shanghai Jiao Tong University, School of International and Public Affairs",
-        "years": "2017-2018"
+        "years": "Summer 2017 and Summer 2018"
       }
     ],
     "excellence_years": "2021-2024",

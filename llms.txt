@@ -17,7 +17,7 @@
 - Education: PhD, Political Science, and MA, Statistics, University of Michigan (2014-2019); MA, Political Science, McGill University; BA, Global Political Economy, University of Manitoba.
 - Book: Patriotism Inc: Nationalist Entrepreneurs of America and the Self-Defeating Loop of Globalization. Forthcoming from Cambridge University Press, to be published in 2027 (publisher: https://www.cambridge.org/our-story/timeline).
 - Research: business regulation, trade policy, and deglobalization; nationalism in markets; how firms argue with governments over trade policy; public reactions to foreign investment. Methods: text as data at large scale, Bayesian measurement, survey experiments, econometric analysis, field interviews.
-- Teaching: management and international business at Illinois (2021-2025); data analysis with R (graduate), Shanghai Jiao Tong University Summer School, 2017-2018.
+- Teaching: management and international business at Illinois (2021-2025); data analysis with R (graduate), Shanghai Jiao Tong University, Summer 2017 and Summer 2018.
 
 ## Agent harness
 
